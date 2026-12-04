@@ -661,20 +661,15 @@
     .quick-answer {
       position: relative;
       margin: 0 0 36px;
-      padding: 28px 30px 26px 34px;
-      border-radius: var(--radius);
-      background: linear-gradient(135deg, #24265F 0%, #1a1b42 100%);
-      box-shadow: 0 18px 50px -24px rgba(36, 38, 95, .55);
-      overflow: hidden;
+      padding: 24px 28px 26px;
+      border-radius: var(--radius-sm);
+      background: #24265F;
       scroll-margin-top: calc(var(--header-h) + 32px);
     }
-    .quick-answer::before {
-      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
-      background: linear-gradient(180deg, #ff7a7a 0%, #e3262b 100%);
-    }
     .article-body .quick-answer__label {
-      display: flex; align-items: center; gap: 10px; margin: 0 0 12px;
-      font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #ff8a8d; line-height: 1.2;
+      display: flex; align-items: center; gap: 8px; margin: 0 0 14px; padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, .14);
+      font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #ff8a8d; line-height: 1.2;
     }
     .quick-answer__label svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .article-body .quick-answer__text { margin: 0; font-size: 18px; line-height: 1.75; color: rgba(255, 255, 255, .92); }
@@ -685,7 +680,7 @@
     .article-body p a:hover, .article-body li a:hover { color: var(--red); text-decoration-color: currentColor; }
     .article-body p a strong, .article-body li a strong { color: inherit; }
 
-    .article-table { margin: 28px 0 36px; }
+    .article-table { margin: 28px 0 36px; border-radius: 12px; }
     .article-table .lodt__table { font-size: 15px; }
     .article-table .lodt__table th, .article-table .lodt__table td { padding: 16px 18px; }
     .article-table .lodt__table thead th { font-size: 12px; letter-spacing: .08em; }
@@ -726,7 +721,7 @@
     .article-body .article-cta__title { line-height: 1.35; }
     .article-body .article-cta__text strong { color: #fff; font-weight: 700; }
     @media (max-width: 640px) {
-      .quick-answer { padding: 22px 20px 20px 24px; }
+      .quick-answer { padding: 20px 20px 22px; }
       .article-body .quick-answer__text { font-size: 16.5px; }
       .article-table .lodt__table tbody th { white-space: normal; }
       .article-body .cost-tips li { padding-left: 52px; }
