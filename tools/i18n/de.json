@@ -1970,7 +1970,7 @@
  "Architecture, structure, MEP and more": "Architektur, Tragwerk, Elektro, HLS, Anlagenbau",
  "3D models of components and machinery": "3D-Modelle von Bauteilen und Maschinen",
  "BIM models from scans and CAD files": "BIM-Modelle aus Scans und CAD-Dateien",
- "We transform registered point clouds from your surveyor into highly accurate, layer-structured 2D CAD drawings (DWG/DXF/DGN) that precisely reflect the as-built condition—giving you production-ready floor plans, sections and elevations for your established 2D software, without the overhead of a full 3D BIM model.": "Wir transformieren die registrierten Punktwolken Ihres Vermessers in zentimetergenaue, layerstrukturierte 2D-CAD-Pläne (DWG/DXF/DGN), die den Ist-Zustand exakt widerspiegeln – sofort einsatzbereite Grundrisse, Schnitte und Ansichten für Ihre gewohnte 2D-Software, ohne den Overhead eines vollständigen 3D-BIM-Modells.",
+ "We transform registered point clouds from your surveyor into highly accurate, layer-structured 2D CAD drawings (DWG/DXF/DGN) that precisely reflect the as-built condition, giving you production-ready floor plans, sections and elevations for your established 2D software, without the overhead of a full 3D BIM model.": "Wir transformieren die registrierten Punktwolken Ihres Vermessers in zentimetergenaue, layerstrukturierte 2D-CAD-Pläne (DWG/DXF/DGN), die den Ist-Zustand exakt widerspiegeln – sofort einsatzbereite Grundrisse, Schnitte und Ansichten für Ihre gewohnte 2D-Software, ohne den Overhead eines vollständigen 3D-BIM-Modells.",
  "The high-precision bridge between modern surveying and established 2D design.": "Die präzise Brücke zwischen moderner Vermessung und bewährter 2D-Planung.",
  "Point Cloud to 2D CAD (Scan-to-CAD)": "2D-Bestandspläne aus Punktwolken (Scan-to-CAD)",
  "Send us a sample of your scan data or drawings for a free audit, with no obligation. We'll advise you and prepare an individual offer based on your parts and requirements.": "Senden Sie uns ein Muster Ihrer Scandaten oder Zeichnungen für ein kostenloses Audit, unverbindlich. Wir beraten Sie und erstellen Ihnen ein individuelles Angebot passend zu Ihren Teilen und Anforderungen.",
@@ -2846,5 +2846,13 @@
  "CAFM data capture – floor plans ready for your <em>CAFM system</em>.": "CAFM-Bestandsdaten erfassen – Grundrisse für Ihr <em>CAFM-System</em>.",
  "Room areas derived from the polygons – on request as area calculation to DIN 277 – and stored as attributes, as your guideline requires.": "Raumflächen aus den Polygonen abgeleitet – auf Wunsch als Flächenermittlung nach DIN 277 – und als Attribute hinterlegt, so wie Ihre Richtlinie es vorsieht.",
  "CAFM Data Capture &amp; Area Calculation to DIN 277 | JDS Sommer": "CAFM-Bestandsdaten erfassen &amp; Flächenermittlung DIN 277 | JDS Sommer",
- "CAFM data capture: floor plans prepared to your CAFM guideline with closed room polygons, room numbers, usage types and area calculation to DIN 277 – import-ready.": "CAFM-Bestandsdaten erfassen: Grundrisse nach Ihrer CAFM-Richtlinie mit geschlossenen Raumpolygonen, Raumnummern, Nutzungsarten und Flächenermittlung nach DIN 277 – importfertig."
+ "CAFM data capture: floor plans prepared to your CAFM guideline with closed room polygons, room numbers, usage types and area calculation to DIN 277 – import-ready.": "CAFM-Bestandsdaten erfassen: Grundrisse nach Ihrer CAFM-Richtlinie mit geschlossenen Raumpolygonen, Raumnummern, Nutzungsarten und Flächenermittlung nach DIN 277 – importfertig.",
+ "How Much Does Scan-to-BIM Cost? Key Factors, LOD Levels &amp; Practical Tips | JDS Sommer": "Was kostet Scan-to-BIM? Kostenfaktoren, LOD &amp; Tipps aus der Praxis | JDS Sommer",
+ "How much does Scan-to-BIM really cost? Learn how floor area, Level of Development (LOD 100–400), building complexity, and point cloud quality impact pricing, plus practical cost-saving tips.": "Was kostet Scan-to-BIM wirklich? Erfahren Sie, wie Fläche, Detailgrad (LOD 100–400), Gebäudekomplexität und Datenqualität den Preis beeinflussen – inklusive Praxis-Checkliste.",
+ "How Much Does Scan-to-BIM Cost? Key Factors, LOD Levels &amp; Practical Tips": "Was kostet Scan-to-BIM? Kostenfaktoren, LOD &amp; Tipps aus der Praxis",
+ "Realistic pricing per m², the five key cost drivers, LOD 100–400 compared and practical tips to save up to 30% of your budget.": "Realistische Preise pro m², die fünf wichtigsten Kostentreiber, LOD 100–400 im Vergleich und Praxistipps, mit denen Sie bis zu 30 % Budget sparen.",
+ "Laser scan point cloud of a building turning into a clean BIM model": "Laserscan-Punktwolke eines Gebäudes wird zum klaren BIM-Modell",
+ "Costs": "Kosten",
+ "3 results": "3 Ergebnisse",
+ "4 Dec 2026": "4 Dez 2026"
 }

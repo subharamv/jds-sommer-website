@@ -17,6 +17,12 @@
 - [Insights](https://www.jds-sommer.de/en/insights)
 - [FAQ](https://www.jds-sommer.de/en/faq)
 
+## Insights articles
+- [How Much Does Scan-to-BIM Cost? Key Factors, LOD Levels & Practical Tips](https://www.jds-sommer.de/en/insights/how-much-does-scan-to-bim-cost): typically EUR 1.50 to 8.00 per m² gross floor area, depending on existing point cloud, building/MEP complexity and LOD 200 to 400; minimum fees around EUR 1,500 to 3,000 for small buildings
+- [Was kostet Scan-to-BIM? (German)](https://www.jds-sommer.de/insights/was-kostet-scan-to-bim)
+- [What is CAD Digitalisation?](https://www.jds-sommer.de/en/insights/what-is-cad-digitalisation)
+- [5 Steps to Prepare Your Drawings for Digitalisation](https://www.jds-sommer.de/en/insights/preparing-drawings-for-digitalisation)
+
 ## Contact
 - Email: info@jds-sommer.de
 - Phone: +49 (0)69 / 905 469-0

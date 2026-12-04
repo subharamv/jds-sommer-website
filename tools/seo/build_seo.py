@@ -118,6 +118,8 @@ PAGES = [
     ('wissen/was-ist-cad-digitalisierung.html', 'de', 'article-what-is-cad'),
     ('en/insights/preparing-drawings-for-digitalisation.html', 'en', 'article-preparing-drawings'),
     ('wissen/zeichnungen-fuer-die-digitalisierung-vorbereiten.html', 'de', 'article-preparing-drawings'),
+    ('en/insights/how-much-does-scan-to-bim-cost.html', 'en', 'article-scan-to-bim-cost'),
+    ('insights/was-kostet-scan-to-bim.html', 'de', 'article-scan-to-bim-cost'),
     ('en/imprint.html', 'en', 'imprint'),
     ('impressum.html', 'de', 'imprint'),
     ('en/privacy-policy.html', 'en', 'privacy'),
@@ -143,6 +145,23 @@ OG_CARDS = {
 }
 
 
+# Insights articles that get their Article JSON-LD from here (headline = <title> without " | JDS Sommer",
+# description = meta description), their own hero image and their own social card (1200x630).
+ARTICLES = {
+    'article-scan-to-bim-cost': {
+        'published': '2026-12-04', 'modified': '2026-12-04',
+        'hero': ('assets/img/insights/scan-to-bim-cost.webp', 1600, 900),
+        'og': ('assets/img/og/scan-to-bim-cost.jpg', 1200, 630),
+        'alt': {'en': 'Scan-to-BIM: laser scan point cloud of a commercial building turning into a clean BIM model with architecture and MEP',
+                'de': 'Scan-to-BIM: Laserscan-Punktwolke eines Gewerbegebäudes wird zum klaren BIM-Modell mit Architektur und TGA'},
+        'section': {'en': 'Scan-to-BIM', 'de': 'Scan-to-BIM'},
+        'keywords': {'en': ['Scan-to-BIM cost', 'Scan-to-BIM pricing', 'point cloud to BIM', 'Level of Development', 'LOD 300', 'BIM modeling', 'MEP'],
+                     'de': ['Scan-to-BIM Kosten', 'Was kostet Scan-to-BIM', 'Punktwolke zu BIM', 'Level of Development', 'LOD 300', 'BIM-Modellierung', 'TGA']},
+    },
+}
+AUTHOR = {'@type': 'Organization', '@id': ORIGIN + '#organization', 'name': 'JDS Sommer GmbH', 'url': ORIGIN}
+
+
 def og_card(pair):
     if pair == '3d' or (pair or '').startswith('sub-3d-'):
         return 'scan-to-bim'
@@ -152,6 +171,8 @@ def og_card(pair):
 
 
 def og_image(pair, lang):
+    if pair in ARTICLES:
+        return ARTICLES[pair]['og'][0], ARTICLES[pair]['alt'][lang]
     card = og_card(pair)
     return (f'assets/img/og/{card}-{lang}.png', OG_CARDS[card][lang]) if card else (OG_IMAGE[lang], OG_ALT[lang])
 
@@ -335,6 +356,22 @@ def schema(file, lang, pair, s):
         if sv.get('offers'):
             node['offers'] = sv['offers']
         graph.append(node)
+    if pair in ARTICLES:
+        a = ARTICLES[pair]
+        img = lambda p, w, h: {'@type': 'ImageObject', 'url': ORIGIN + p, 'width': w, 'height': h}
+        page['mainEntity'] = {'@id': url + '#article'}
+        # Quick Answer box and title: the parts voice assistants and AI answers should read out
+        page['speakable'] = {'@type': 'SpeakableSpecification', 'cssSelector': ['.article-hero__title', '.quick-answer__text']}
+        page['primaryImageOfPage'] = img(*a['hero'])
+        graph.append({'@type': 'Article', '@id': url + '#article', 'url': url,
+                      'headline': re.sub(r'\s*\|\s*JDS Sommer$', '', title),
+                      'description': page.get('description', ''), 'inLanguage': INLANG[lang],
+                      'image': [img(*a['hero']), img(*a['og'])],
+                      'datePublished': a['published'], 'dateModified': a['modified'],
+                      'author': AUTHOR, 'publisher': AUTHOR,
+                      'articleSection': a['section'][lang], 'keywords': ', '.join(a['keywords'][lang]),
+                      'about': {'@type': 'Service', 'name': 'Scan-to-BIM', 'provider': {'@id': ORG}},
+                      'mainEntityOfPage': {'@id': url + '#webpage'}, 'isPartOf': {'@id': SITE_ID}})
     data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, indent=1)
     return '<script type="application/ld+json">\n' + data.replace('</', '<\\/') + '\n  </script>'
 
@@ -358,12 +395,19 @@ def block(file, lang, pair, s):
           f'<meta property="og:locale" content="{LOCALE[lang]}">']
     t += [f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in alts if l != lang]
     img, alt = og_image(pair, lang)
+    kind = 'image/jpeg' if img.endswith('.jpg') else 'image/png'
     t += [f'<meta property="og:image" content="{ORIGIN + img}">',
-          '<meta property="og:image:type" content="image/png">',
+          f'<meta property="og:image:type" content="{kind}">',
           '<meta property="og:image:width" content="1200">',
           '<meta property="og:image:height" content="630">',
           f'<meta property="og:image:alt" content="{esc(alt)}">',
-          '<meta name="twitter:card" content="summary_large_image">',
+          '<meta name="twitter:card" content="summary_large_image">']
+    if pair in ARTICLES:
+        a = ARTICLES[pair]
+        t += [f'<meta property="article:published_time" content="{a["published"]}">',
+              f'<meta property="article:modified_time" content="{a["modified"]}">',
+              f'<meta property="article:section" content="{esc(a["section"][lang])}">']
+    t += [
           f'<meta name="twitter:site" content="{X_HANDLE}">',
           f'<link rel="icon" type="image/png" sizes="48x48" href="{rel("assets/img/favicon-48.png")}">',
           f'<link rel="apple-touch-icon" href="{rel("assets/img/apple-touch-icon.png")}">']

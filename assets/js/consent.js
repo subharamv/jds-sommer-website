@@ -1,5 +1,5 @@
 /* ==========================================================================
-   JDS Sommer — cookie consent for Google Analytics 4
+   JDS Sommer: cookie consent for Google Analytics 4
    Added to the page by tools/seo/build_seo.py once a GA4 ID is set there
    (<script src="consent.js" data-ga4="G-...">). GA4 loads only after the
    visitor accepts; the choice is kept and can be changed from the footer

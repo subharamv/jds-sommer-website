@@ -28,6 +28,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^3d-cad-digitizing(\.html)?$ /en/3d-bim-modeling [R=301,L]
   RewriteRule ^3d-cad-digitalisierung(\.html)?$ /3d-bim-modellierung [R=301,L]
   RewriteRule ^en/3d-cad-digitizing(/.*)?$ /en/3d-bim-modeling [R=301,L]
+  # German articles also live under /insights/ (client slug, e.g. /insights/was-kostet-scan-to-bim); the German hub itself is /wissen
+  RewriteRule ^insights/?$ /wissen [R=301,L]
 
   # Addresses of the previous website (German at /, English under /en/, with trailing slashes)
   RewriteRule ^datenschutzerklaerung/?$ /datenschutz [R=301,L]

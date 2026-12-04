@@ -57,7 +57,7 @@ def main() -> None:
         if rest:
             print('  LinkedIn  :', rest[0].split('\x00')[0])
     elif s.strip():
-        print('(decoded, but no "WM|" marker — may be partial):')
+        print('(decoded, but no "WM|" marker, may be partial):')
         print(' ', repr(s[:200]))
     else:
         print('No watermark found in', src)

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   JDS Sommer — interactions
+   JDS Sommer: interactions
    GSAP + ScrollTrigger for motion, Lenis for smooth scroll,
    Barba for app-like page transitions (only when served over http/https).
    Everything degrades: without the libraries the page is static and usable.
