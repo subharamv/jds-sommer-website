@@ -85,6 +85,62 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jds-sommer.de/gis-infrastrukturdaten"/>
   </url>
   <url>
+    <loc>https://www.jds-sommer.de/en/2d-cad-digitizing/paper-pdf-to-cad</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jds-sommer.de/en/2d-cad-digitizing/paper-pdf-to-cad"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.jds-sommer.de/2d-cad-digitalisierung/papier-pdf-zu-cad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jds-sommer.de/2d-cad-digitalisierung/papier-pdf-zu-cad"/>
+  </url>
+  <url>
+    <loc>https://www.jds-sommer.de/2d-cad-digitalisierung/papier-pdf-zu-cad</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jds-sommer.de/en/2d-cad-digitizing/paper-pdf-to-cad"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.jds-sommer.de/2d-cad-digitalisierung/papier-pdf-zu-cad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jds-sommer.de/2d-cad-digitalisierung/papier-pdf-zu-cad"/>
+  </url>
+  <url>
+    <loc>https://www.jds-sommer.de/en/2d-cad-digitizing/cafm-data-preparation</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jds-sommer.de/en/2d-cad-digitizing/cafm-data-preparation"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.jds-sommer.de/2d-cad-digitalisierung/cafm-datenaufbereitung"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jds-sommer.de/2d-cad-digitalisierung/cafm-datenaufbereitung"/>
+  </url>
+  <url>
+    <loc>https://www.jds-sommer.de/2d-cad-digitalisierung/cafm-datenaufbereitung</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jds-sommer.de/en/2d-cad-digitizing/cafm-data-preparation"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.jds-sommer.de/2d-cad-digitalisierung/cafm-datenaufbereitung"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jds-sommer.de/2d-cad-digitalisierung/cafm-datenaufbereitung"/>
+  </url>
+  <url>
+    <loc>https://www.jds-sommer.de/en/2d-cad-digitizing/point-cloud-to-2d-cad</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jds-sommer.de/en/2d-cad-digitizing/point-cloud-to-2d-cad"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.jds-sommer.de/2d-cad-digitalisierung/punktwolke-zu-2d-cad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jds-sommer.de/2d-cad-digitalisierung/punktwolke-zu-2d-cad"/>
+  </url>
+  <url>
+    <loc>https://www.jds-sommer.de/2d-cad-digitalisierung/punktwolke-zu-2d-cad</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jds-sommer.de/en/2d-cad-digitizing/point-cloud-to-2d-cad"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.jds-sommer.de/2d-cad-digitalisierung/punktwolke-zu-2d-cad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jds-sommer.de/2d-cad-digitalisierung/punktwolke-zu-2d-cad"/>
+  </url>
+  <url>
+    <loc>https://www.jds-sommer.de/en/3d-bim-modeling/scan-to-bim</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jds-sommer.de/en/3d-bim-modeling/scan-to-bim"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.jds-sommer.de/3d-bim-modellierung/scan-to-bim"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jds-sommer.de/3d-bim-modellierung/scan-to-bim"/>
+  </url>
+  <url>
+    <loc>https://www.jds-sommer.de/3d-bim-modellierung/scan-to-bim</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jds-sommer.de/en/3d-bim-modeling/scan-to-bim"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.jds-sommer.de/3d-bim-modellierung/scan-to-bim"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jds-sommer.de/3d-bim-modellierung/scan-to-bim"/>
+  </url>
+  <url>
     <loc>https://www.jds-sommer.de/en/drawing-document-digitisation</loc>
     <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.jds-sommer.de/en/drawing-document-digitisation"/>

@@ -2841,5 +2841,10 @@
  "Prefabrication, installation, clash detection": "Vorfertigung, Montage, Kollisionsprüfung",
  "Field-verified as-built model with operating attributes (LOI)": "Vor Ort verifiziertes Bestandsmodell mit Betriebsattributen (LOI)",
  "within scan accuracy": "im Rahmen der Scan-Genauigkeit",
- "Facility management, operation, digital twin": "Facility Management, Betrieb, digitaler Zwilling"
+ "Facility management, operation, digital twin": "Facility Management, Betrieb, digitaler Zwilling",
+ "Point cloud processing for surveyors – to an exact <em>2D drawing</em>.": "Punktwolken-Auswertung für Vermessungsbüros – zur exakten <em>2D-Zeichnung</em>.",
+ "CAFM data capture – floor plans ready for your <em>CAFM system</em>.": "CAFM-Bestandsdaten erfassen – Grundrisse für Ihr <em>CAFM-System</em>.",
+ "Room areas derived from the polygons – on request as area calculation to DIN 277 – and stored as attributes, as your guideline requires.": "Raumflächen aus den Polygonen abgeleitet – auf Wunsch als Flächenermittlung nach DIN 277 – und als Attribute hinterlegt, so wie Ihre Richtlinie es vorsieht.",
+ "CAFM Data Capture &amp; Area Calculation to DIN 277 | JDS Sommer": "CAFM-Bestandsdaten erfassen &amp; Flächenermittlung DIN 277 | JDS Sommer",
+ "CAFM data capture: floor plans prepared to your CAFM guideline with closed room polygons, room numbers, usage types and area calculation to DIN 277 – import-ready.": "CAFM-Bestandsdaten erfassen: Grundrisse nach Ihrer CAFM-Richtlinie mit geschlossenen Raumpolygonen, Raumnummern, Nutzungsarten und Flächenermittlung nach DIN 277 – importfertig."
 }

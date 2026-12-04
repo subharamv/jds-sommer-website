@@ -100,11 +100,11 @@
   "2026-12-04"
  ],
  "https://www.jds-sommer.de/en/3d-bim-modeling": [
-  "cf550381ca7e",
+  "c8389dc0d79b",
   "2026-12-04"
  ],
  "https://www.jds-sommer.de/3d-bim-modellierung": [
-  "14bb9b4fc001",
+  "1b3e43036e6d",
   "2026-12-04"
  ],
  "https://www.jds-sommer.de/en/imprint": [
@@ -140,11 +140,11 @@
   "2026-12-04"
  ],
  "https://www.jds-sommer.de/en/as-built-facility-documentation": [
-  "6abfbe0d003e",
+  "d379df0eea3a",
   "2026-12-04"
  ],
  "https://www.jds-sommer.de/bestandsdokumentation": [
-  "6f4968683fca",
+  "77706895b2cf",
   "2026-12-04"
  ],
  "https://www.jds-sommer.de/en/gis-infrastructure-data": [
@@ -298,5 +298,37 @@
  "https://www.jds-sommer.de/wissen/zeichnungen-fuer-die-digitalisierung-vorbereiten": [
   "fcff543daac1",
   "2026-12-02"
+ ],
+ "https://www.jds-sommer.de/en/2d-cad-digitizing/paper-pdf-to-cad": [
+  "5dbd2613994a",
+  "2026-12-04"
+ ],
+ "https://www.jds-sommer.de/2d-cad-digitalisierung/papier-pdf-zu-cad": [
+  "0391d2415cfe",
+  "2026-12-04"
+ ],
+ "https://www.jds-sommer.de/en/2d-cad-digitizing/cafm-data-preparation": [
+  "0e9ffe525470",
+  "2026-12-04"
+ ],
+ "https://www.jds-sommer.de/2d-cad-digitalisierung/cafm-datenaufbereitung": [
+  "513feec97e3d",
+  "2026-12-04"
+ ],
+ "https://www.jds-sommer.de/en/2d-cad-digitizing/point-cloud-to-2d-cad": [
+  "17771c1d6025",
+  "2026-12-04"
+ ],
+ "https://www.jds-sommer.de/2d-cad-digitalisierung/punktwolke-zu-2d-cad": [
+  "ea8208628809",
+  "2026-12-04"
+ ],
+ "https://www.jds-sommer.de/en/3d-bim-modeling/scan-to-bim": [
+  "113dfedbba5b",
+  "2026-12-04"
+ ],
+ "https://www.jds-sommer.de/3d-bim-modellierung/scan-to-bim": [
+  "08ba66715566",
+  "2026-12-04"
  ]
 }
