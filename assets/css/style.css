@@ -4496,3 +4496,9 @@ html[lang="de"] .ind-svc--sub h3 { hyphens: auto; overflow-wrap: break-word; }
   .lodt__table td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--brand); }
   .lodt__tol { white-space: normal; }
 }
+.lodt__table tbody th { width: auto; min-width: 180px; }
+.lodt__fig { display: block; width: auto; max-width: 150px; height: 84px; object-fit: contain; object-position: left center; margin-top: 12px; }
+@media (max-width: 900px) {
+  .lodt__table tbody th { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; }
+  .lodt__fig { flex: none; max-width: 120px; height: 70px; margin-top: 0; object-position: right center; }
+}
