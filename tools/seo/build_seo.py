@@ -39,7 +39,7 @@ def relative(file, target):
 ORIGIN = 'https://www.jds-sommer.de/'
 # Google Analytics 4 measurement ID ("G-..."). Set it and the cookie banner appears;
 # GA4 only loads after a visitor accepts (assets/js/consent.js).
-GA4_ID = ''
+GA4_ID = 'G-ZPBSYJC3V3'
 # Ahrefs Web Analytics key (the data-key of its snippet). Cookieless, so it loads without consent.
 AHREFS_ANALYTICS_KEY = ''
 # Content of the <meta name="ahrefs-site-verification"> tag from Ahrefs Site Audit / Webmaster Tools
@@ -63,6 +63,25 @@ PAGES = [
     ('bestandsdokumentation.html', 'de', 'asbuilt'),
     ('en/gis-infrastructure-data.html', 'en', 'gis'),
     ('gis-infrastrukturdaten.html', 'de', 'gis'),
+    # Sub-service pages
+    ('en/2d-cad-digitizing/paper-pdf-to-cad.html', 'en', 'sub-2d-paper-pdf-to-cad'),
+    ('2d-cad-digitalisierung/papier-pdf-zu-cad.html', 'de', 'sub-2d-paper-pdf-to-cad'),
+    ('en/2d-cad-digitizing/cafm-data-preparation.html', 'en', 'sub-2d-cafm'),
+    ('2d-cad-digitalisierung/cafm-datenaufbereitung.html', 'de', 'sub-2d-cafm'),
+    ('en/2d-cad-digitizing/point-cloud-to-2d-cad.html', 'en', 'sub-2d-point-cloud'),
+    ('2d-cad-digitalisierung/punktwolke-zu-2d-cad.html', 'de', 'sub-2d-point-cloud'),
+    ('en/2d-cad-digitizing/2d-cad-engineering-drawings.html', 'en', 'sub-2d-engineering-drawings'),
+    ('2d-cad-digitalisierung/2d-cad-konstruktionszeichnungen.html', 'de', 'sub-2d-engineering-drawings'),
+    ('en/2d-cad-digitizing/cad-restructuring-standardisation.html', 'en', 'sub-2d-restructuring'),
+    ('2d-cad-digitalisierung/cad-umstrukturierung-standardisierung.html', 'de', 'sub-2d-restructuring'),
+    ('en/3d-bim-modeling/scan-to-bim.html', 'en', 'sub-3d-scan-to-bim'),
+    ('3d-bim-modellierung/scan-to-bim.html', 'de', 'sub-3d-scan-to-bim'),
+    ('en/3d-bim-modeling/cad-to-bim.html', 'en', 'sub-3d-cad-to-bim'),
+    ('3d-bim-modellierung/cad-to-bim.html', 'de', 'sub-3d-cad-to-bim'),
+    ('en/3d-bim-modeling/as-built-bim-modelling.html', 'en', 'sub-3d-as-built'),
+    ('3d-bim-modellierung/bestands-bim-modellierung.html', 'de', 'sub-3d-as-built'),
+    ('en/3d-bim-modeling/industrial-facility-bim-modelling.html', 'en', 'sub-3d-industrial'),
+    ('3d-bim-modellierung/bim-modellierung-industrieanlagen.html', 'de', 'sub-3d-industrial'),
     ('en/drawing-document-digitisation.html', 'en', 'docs'),
     ('zeichnungs-dokumentendigitalisierung.html', 'de', 'docs'),
     ('en/about-us.html', 'en', 'about'),
@@ -110,6 +129,40 @@ LOCALE = {'en': 'en_GB', 'de': 'de_DE'}
 OG_IMAGE = {'en': 'assets/img/og/jds-sommer-en.png', 'de': 'assets/img/og/jds-sommer-de.png'}
 OG_ALT = {'en': 'JDS Sommer: engineering data and BIM conversion from Frankfurt am Main',
           'de': 'JDS Sommer: Engineering-Daten und BIM-Konvertierung aus Frankfurt am Main'}
+# Landing pages get their own 1200x630 card (assets/img/og/<card>-<lang>.png, rendered 2026-12-04
+# with headless Chrome from a one-off HTML layout matching the company card); every other page uses the company card above.
+OG_CARDS = {
+    'scan-to-bim': {'en': 'Scan-to-BIM: point clouds to Revit and IFC BIM models, LOD 100 to 500',
+                    'de': 'Scan to BIM: Punktwolken zu Revit- und IFC-BIM-Modellen, LOD 100 bis 500'},
+    '2d-cad': {'en': '2D CAD digitisation: PDF and paper plans converted to DWG',
+               'de': '2D-CAD-Digitalisierung: PDF und Papierpläne in DWG umwandeln'},
+    'reverse-engineering': {'en': 'Reverse engineering: from 3D scan to parametric CAD model',
+                            'de': 'Reverse Engineering: vom 3D-Scan zum parametrischen CAD-Modell'},
+    'bestandsdokumentation': {'en': 'As-built and facility documentation, CAFM data in CAD',
+                              'de': 'Bestands- und Facility-Dokumentation, CAFM-Bestandsdaten in CAD'},
+}
+
+
+def og_card(pair):
+    if pair == '3d' or (pair or '').startswith('sub-3d-'):
+        return 'scan-to-bim'
+    if pair == '2d' or (pair or '').startswith('sub-2d-'):
+        return '2d-cad'
+    return {'3dcad': 'reverse-engineering', 'asbuilt': 'bestandsdokumentation'}.get(pair)
+
+
+def og_image(pair, lang):
+    card = og_card(pair)
+    return (f'assets/img/og/{card}-{lang}.png', OG_CARDS[card][lang]) if card else (OG_IMAGE[lang], OG_ALT[lang])
+
+
+# Company profiles for schema.org sameAs (Organization). Add the Google Business Profile
+# (maps.app.goo.gl / g.page link) and Apple Business Connect (maps.apple.com place link) once the client sends them.
+SAME_AS = ['https://www.linkedin.com/company/jds-sommer-gmbh',
+           'https://www.facebook.com/jdssommer.gmbh/',
+           'https://www.instagram.com/jds_sommer/']
+# Target market: Germany and the DACH region
+AREA_SERVED = [{'@type': 'Country', 'name': n} for n in ('Germany', 'Austria', 'Switzerland')]
 BLOCK = re.compile(r'[ \t]*<!-- seo\b.*?<!-- /seo -->\n', re.S)
 LASTMOD = os.path.join(HERE, 'lastmod.json')
 
@@ -156,6 +209,75 @@ SERVICES = {
                'offers': [offer('Bestands-BIM Einfamilienhaus / Einzelnes Bestandsgeschoss (LOD 200–300)', 'Gebäude oder Geschoss', min_price=950),
                           offer('Mehrgeschossiges Wohn-, Büro- oder Verwaltungsgebäude', 'Gebäude', min_price=2400)]},
     },
+    # Sub-service pages: prices only where the approved parent page states them
+    'sub-2d-paper-pdf-to-cad': {
+        'en': {'name': 'Paper and PDF to CAD conversion', 'serviceType': 'CAD digitising',
+               'description': 'Paper drawings, PDFs and scans from A4 to multiples of A0 converted into to-scale, editable 2D CAD files in DWG, DXF, DGN or Allplan, with dimensions, text, symbols and layers to your standard.',
+               'offers': [offer('DWG-Basic', 'A0 drawing', price=49), offer('DWG-Premium', 'A0 drawing', price=75),
+                          offer('DWG-Premium Plus', 'A0 drawing', min_price=99)]},
+        'de': {'name': 'Umwandlung von Papier- und PDF-Plänen in CAD', 'serviceType': 'CAD-Digitalisierung',
+               'description': 'Papierzeichnungen, PDFs und Scans von A4 bis zu einem Vielfachen von A0 werden zu maßstabsgetreuen, editierbaren 2D-CAD-Dateien in DWG, DXF, DGN oder Allplan, mit Bemaßungen, Texten, Symbolen und Layern nach Ihrem Standard.',
+               'offers': [offer('DWG-Basic', 'A0-Zeichnung', price=49), offer('DWG-Premium', 'A0-Zeichnung', price=75),
+                          offer('DWG-Premium Plus', 'A0-Zeichnung', min_price=99)]},
+    },
+    'sub-2d-cafm': {
+        'en': {'name': 'CAFM data preparation', 'serviceType': 'CAFM data preparation',
+               'description': 'Existing 2D CAD floor plans prepared to your CAFM guideline: closed room polygons along the inner room edges, room numbers, usage types and area attributes, ready to import as DWG, DXF or DGN.'},
+        'de': {'name': 'CAFM-Datenaufbereitung', 'serviceType': 'CAFM-Datenaufbereitung',
+               'description': 'Vorhandene 2D-CAD-Grundrisse nach Ihrer CAFM-Richtlinie aufbereitet: geschlossene Raumpolygone entlang der Rauminnenkanten, Raumnummern, Nutzungsarten und Flächenattribute, importfertig als DWG, DXF oder DGN.'},
+    },
+    'sub-2d-point-cloud': {
+        'en': {'name': 'Point cloud to 2D CAD', 'serviceType': 'Scan-to-CAD',
+               'description': 'Registered point clouds and laser scans (E57, RCP, RCS) turned into exact 2D CAD floor plans, sections and elevations in DWG, DXF or DGN.'},
+        'de': {'name': 'Punktwolke zu 2D-CAD', 'serviceType': 'Scan-to-CAD',
+               'description': 'Registrierte Punktwolken und Laserscans (E57, RCP, RCS) werden zu exakten 2D-CAD-Grundrissen, Schnitten und Ansichten in DWG, DXF oder DGN.'},
+    },
+    'sub-2d-engineering-drawings': {
+        'en': {'name': '2D CAD engineering drawings', 'serviceType': 'CAD digitising',
+               'description': 'Mechanical and production drawings on paper, PDF or scan redrawn as exact 2D CAD files with all views, dimensions, tolerances, title block and parts list.',
+               'offers': [offer('DWG-Basic', 'A0 drawing', price=49)]},
+        'de': {'name': '2D-CAD-Konstruktionszeichnungen', 'serviceType': 'CAD-Digitalisierung',
+               'description': 'Maschinenbau- und Fertigungszeichnungen auf Papier, als PDF oder Scan als exakte 2D-CAD-Dateien mit allen Ansichten, Bemaßungen, Toleranzen, Schriftfeld und Stückliste.',
+               'offers': [offer('DWG-Basic', 'A0-Zeichnung', price=49)]},
+    },
+    'sub-2d-restructuring': {
+        'en': {'name': 'CAD restructuring and standardisation', 'serviceType': 'CAD standardisation',
+               'description': 'Existing DWG, DXF and DGN files restructured to your CAD guideline with uniform layers, line styles, fonts, dimension styles and title blocks.'},
+        'de': {'name': 'CAD-Umstrukturierung und Standardisierung', 'serviceType': 'CAD-Standardisierung',
+               'description': 'Vorhandene DWG-, DXF- und DGN-Dateien nach Ihrer CAD-Richtlinie umstrukturiert, mit einheitlichen Layern, Linienstilen, Schriften, Bemaßungsstilen und Schriftfeldern.'},
+    },
+    'sub-3d-scan-to-bim': {
+        'en': {'name': 'Scan-to-BIM services', 'serviceType': 'BIM modelling',
+               'description': 'Registered point clouds and laser scans (E57, RCP, RCS) turned into structured BIM models for architecture, structure and MEP, LOD 100 to LOD 500, in Revit, IFC, Allplan or Archicad to your EIR and BEP.',
+               'offers': [offer('As-built BIM of a detached house or single storey (LOD 200-300)', 'building or storey', min_price=950),
+                          offer('Multi-storey residential, office or administrative building', 'building', min_price=2400)]},
+        'de': {'name': 'Scan-to-BIM-Dienstleistungen', 'serviceType': 'BIM-Modellierung',
+               'description': 'Registrierte Punktwolken und Laserscans (E57, RCP, RCS) werden zu strukturierten BIM-Modellen für Architektur, Tragwerk und TGA, LOD 100 bis LOD 500, in Revit, IFC, Allplan oder Archicad nach Ihren AIA und BAP.',
+               'offers': [offer('Bestands-BIM Einfamilienhaus / Einzelnes Bestandsgeschoss (LOD 200–300)', 'Gebäude oder Geschoss', min_price=950),
+                          offer('Mehrgeschossiges Wohn-, Büro- oder Verwaltungsgebäude', 'Gebäude', min_price=2400)]},
+    },
+    'sub-3d-cad-to-bim': {
+        'en': {'name': 'CAD-to-BIM services', 'serviceType': 'BIM modelling',
+               'description': 'Existing 2D CAD plans, floor plans, sections and elevations turned into parametric, component-based BIM models in Revit, IFC, Allplan or Archicad.'},
+        'de': {'name': 'CAD-to-BIM-Dienstleistungen', 'serviceType': 'BIM-Modellierung',
+               'description': 'Vorhandene 2D-CAD-Pläne, Grundrisse, Schnitte und Ansichten werden zu parametrischen, bauteilorientierten BIM-Modellen in Revit, IFC, Allplan oder Archicad.'},
+    },
+    'sub-3d-as-built': {
+        'en': {'name': 'As-built BIM modelling', 'serviceType': 'BIM modelling',
+               'description': 'As-built BIM models of existing buildings from laser scans, existing plans and survey data, for conversion, refurbishment, space management and CAFM.',
+               'offers': [offer('As-built BIM of a detached house or single storey (LOD 200-300)', 'building or storey', min_price=950),
+                          offer('Multi-storey residential, office or administrative building', 'building', min_price=2400)]},
+        'de': {'name': 'Bestands-BIM-Modellierung', 'serviceType': 'BIM-Modellierung',
+               'description': 'Bestands-BIM-Modelle aus Laserscans, Bestandsplänen und Aufmaßdaten, für Umbau, Sanierung, Flächenmanagement und CAFM.',
+               'offers': [offer('Bestands-BIM Einfamilienhaus / Einzelnes Bestandsgeschoss (LOD 200–300)', 'Gebäude oder Geschoss', min_price=950),
+                          offer('Mehrgeschossiges Wohn-, Büro- oder Verwaltungsgebäude', 'Gebäude', min_price=2400)]},
+    },
+    'sub-3d-industrial': {
+        'en': {'name': 'Industrial facility BIM modelling', 'serviceType': 'BIM modelling',
+               'description': 'Production halls, plant rooms, pipe racks and process plants modelled as structured 3D BIM models, from a clearance model to a detailed plant twin.'},
+        'de': {'name': 'BIM-Modellierung von Industrieanlagen', 'serviceType': 'BIM-Modellierung',
+               'description': 'Produktionshallen, Technikzentralen, Rohrleitungstrassen und verfahrenstechnische Anlagen als strukturierte 3D-BIM-Modelle, vom Störkantenmodell bis zum Anlagenzwilling.'},
+    },
 }
 
 
@@ -182,7 +304,7 @@ def schema(file, lang, pair, s):
     desc = re.search(r'<meta name="description" content="([^"]*)"', s)
     home = page_url(file) in ('', 'en/')
     page = {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title, 'inLanguage': INLANG[lang],
-            'isPartOf': {'@id': SITE_ID}, 'primaryImageOfPage': ORIGIN + OG_IMAGE[lang]}
+            'isPartOf': {'@id': SITE_ID}, 'primaryImageOfPage': ORIGIN + og_image(pair, lang)[0]}
     if desc:
         page['description'] = html.unescape(desc.group(1))
     graph = [{'@type': 'WebSite', '@id': SITE_ID, 'url': ORIGIN, 'name': 'JDS Sommer',
@@ -192,18 +314,27 @@ def schema(file, lang, pair, s):
     else:
         # The full company node lives on the homepage; this keeps the reference resolvable here
         graph.append({'@type': 'ProfessionalService', '@id': ORG, 'name': 'JDS SOMMER GmbH', 'url': ORIGIN,
-                      'logo': ORIGIN + 'assets/img/jds-logo-512.png'})
+                      'logo': ORIGIN + 'assets/img/jds-logo-512.png', 'areaServed': AREA_SERVED, 'sameAs': SAME_AS})
     trail = crumbs(file, s)
     if len(trail) > 1:
         page['breadcrumb'] = {'@id': url + '#breadcrumb'}
         graph.append({'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
             {'@type': 'ListItem', 'position': i, 'name': n, 'item': u} for i, (n, u) in enumerate(trail, 1)]})
+    # FAQPage from the visible FAQ, unless the page carries its own FAQPage script (home, 2D, 3D, FAQ page)
+    faqs = re.findall(r'<details class="faq__item"[^>]*>\s*<summary><span>(.*?)</span>.*?<div class="faq__a">(.*?)</div>\s*</details>', s, re.S)
+    if faqs and '"FAQPage"' not in s:
+        graph.append({'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': INLANG[lang], 'isPartOf': {'@id': url + '#webpage'},
+                      'mainEntity': [{'@type': 'Question', 'name': text(q), 'acceptedAnswer': {'@type': 'Answer', 'text': text(a)}}
+                                     for q, a in faqs]})
     if pair in SERVICES:
         sv = SERVICES[pair][lang]
         page['mainEntity'] = {'@id': url + '#service'}
-        graph.append({'@type': 'Service', '@id': url + '#service', 'url': url, 'name': sv['name'],
-                      'serviceType': sv['serviceType'], 'description': sv['description'], 'inLanguage': INLANG[lang],
-                      'provider': {'@id': ORG}, 'image': ORIGIN + OG_IMAGE[lang], 'offers': sv['offers']})
+        node = {'@type': 'Service', '@id': url + '#service', 'url': url, 'name': sv['name'],
+                'serviceType': sv['serviceType'], 'description': sv['description'], 'inLanguage': INLANG[lang],
+                'provider': {'@id': ORG}, 'areaServed': AREA_SERVED, 'image': ORIGIN + og_image(pair, lang)[0]}
+        if sv.get('offers'):
+            node['offers'] = sv['offers']
+        graph.append(node)
     data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, indent=1)
     return '<script type="application/ld+json">\n' + data.replace('</', '<\\/') + '\n  </script>'
 
@@ -226,11 +357,12 @@ def block(file, lang, pair, s):
           '<meta property="og:site_name" content="JDS Sommer">',
           f'<meta property="og:locale" content="{LOCALE[lang]}">']
     t += [f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in alts if l != lang]
-    t += [f'<meta property="og:image" content="{ORIGIN + OG_IMAGE[lang]}">',
+    img, alt = og_image(pair, lang)
+    t += [f'<meta property="og:image" content="{ORIGIN + img}">',
           '<meta property="og:image:type" content="image/png">',
           '<meta property="og:image:width" content="1200">',
           '<meta property="og:image:height" content="630">',
-          f'<meta property="og:image:alt" content="{esc(OG_ALT[lang])}">',
+          f'<meta property="og:image:alt" content="{esc(alt)}">',
           '<meta name="twitter:card" content="summary_large_image">',
           f'<meta name="twitter:site" content="{X_HANDLE}">',
           f'<link rel="icon" type="image/png" sizes="48x48" href="{rel("assets/img/favicon-48.png")}">',
@@ -271,15 +403,24 @@ def sitemap(indexed):
     json.dump(known, open(LASTMOD, 'w', encoding='utf-8'), indent=1)
 
 
+def review_pages():
+    """Pages built for review only (tools/deploy/review-pages.json): kept out of the sitemap until published."""
+    try:
+        return set(json.load(open(os.path.join(SITE, 'tools', 'deploy', 'review-pages.json'), encoding='utf-8')))
+    except FileNotFoundError:
+        return set()
+
+
 def main():
     indexed = []
+    review = review_pages()
     for file, lang, pair in PAGES:
         path = os.path.join(SITE, file)
         s = strip_block(open(path, encoding='utf-8').read())
         s, n = re.subn(r'(<meta property="og:type"[^>]*>\n)', lambda m: m.group(1) + block(file, lang, pair, s), s, count=1)
         assert n == 1, f'{file}: no og:type tag to put the SEO block after'
         open(path, 'w', encoding='utf-8', newline='').write(s)
-        if not re.search(r'<meta name="robots" content="[^"]*noindex', s):
+        if file not in review and not re.search(r'<meta name="robots" content="[^"]*noindex', s):
             indexed.append((file, lang, pair, hashlib.sha1(strip_block(s).encode()).hexdigest()[:12]))
         print('seo block:', file)
     sitemap(indexed)

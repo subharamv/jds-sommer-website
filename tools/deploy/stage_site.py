@@ -4,12 +4,23 @@ The source keeps its .html links so local previews (python -m http.server) still
 
 The source already has the public layout: German (the default language) in the site root, English in en/.
 
-Usage: python stage_site.py <site folder> <output folder> [--noindex]
-  --noindex  adds an X-Robots-Tag header (test domains)"""
-import fnmatch, hashlib, os, re, shutil, sys
+Pages listed in tools/deploy/review-pages.json (new pages waiting for the client's approval) are left out,
+and every link to one of them is pointed back at its fallback (the address the menu used before), so the
+staged site matches what is live. Publishing a page = removing it from that file.
+
+Usage: python stage_site.py <site folder> <output folder> [--noindex] [--review]
+  --noindex  adds an X-Robots-Tag header (test domains)
+  --review   includes the review pages as they are (test domains only, never for the live site)"""
+import fnmatch, hashlib, json, os, posixpath, re, shutil, sys
 
 src, dst = sys.argv[1], sys.argv[2]
 NOINDEX = '--noindex' in sys.argv
+REVIEW_ON = '--review' in sys.argv
+# review page -> fallback ("en/2d-cad-digitizing/paper-pdf-to-cad.html" -> "en/2d-cad-digitizing.html#drawing-to-cad-conversion")
+try:
+    REVIEW = {} if REVIEW_ON else json.load(open(os.path.join(src, 'tools', 'deploy', 'review-pages.json'), encoding='utf-8'))
+except FileNotFoundError:
+    REVIEW = {}
 SKIP_DIRS = {'.git', '.vercel', 'tools', '.devcontainer', '.vscode'}
 # Folders of pages still in review (paths from the site root)
 SKIP_PATHS = set()  # all preview pages published 2026-11-17
@@ -27,7 +38,7 @@ for root, dirs, files in os.walk(src):
     dirs[:] = [d for d in dirs if d not in SKIP_DIRS and (d if rel == '.' else rel + '/' + d) not in SKIP_PATHS]
     for f in files:
         p = f if rel == '.' else rel + '/' + f
-        if p in SKIP_FILES or fnmatch.fnmatch(f, '.env*'):
+        if p in SKIP_FILES or p in REVIEW or fnmatch.fnmatch(f, '.env*'):
             continue
         os.makedirs(os.path.join(dst, os.path.dirname(p)), exist_ok=True)
         shutil.copy2(os.path.join(src, p), os.path.join(dst, p))
@@ -77,10 +88,35 @@ def versioned(page_dir):
     return fix
 
 
+GATED = []
+REVIEW_CLEAN = {k[:-len('.html')]: v for k, v in REVIEW.items()}
+
+
+def unreview(page):
+    """Links to a review page -> its fallback, relative to `page` (or absolute if the link was absolute)."""
+    def fix(m):
+        url = m.group(2)
+        if re.match(r'^([a-z][a-z0-9+.-]*:|#|\?)', url, re.I):
+            return m.group(0)
+        path = re.match(r'^([^#?]*)', url).group(1)
+        target = path.lstrip('/') if path.startswith('/') else posixpath.normpath(posixpath.join(posixpath.dirname(page), path))
+        fb = REVIEW.get(target) or REVIEW_CLEAN.get(target)
+        if not fb:
+            return m.group(0)
+        new = '/' + fb if path.startswith('/') else posixpath.relpath(fb.split('#')[0], posixpath.dirname(page) or '.') + '#' + fb.split('#')[1]
+        if path.startswith('/') and not path.endswith('.html'):   # absolute clean links (404 page) stay clean
+            new = new.replace('.html#', '#')
+        GATED.append(page)
+        return m.group(1) + new + '"'
+    return fix
+
+
 links = 0
 for p in pages:
     path = os.path.join(dst, p)
     s = open(path, encoding='utf-8').read()
+    if REVIEW:
+        s = re.sub(r'(\shref=")([^"]*)"', unreview(p), s)
     s, k = re.subn(r'(\shref=")([^"]*)"', clean, s)
     links += k
     s = re.sub(r'(\s(?:href|src|poster|data-src|srcset)=")([^"\s,]+)"', versioned(os.path.dirname(path)), s)
@@ -93,4 +129,4 @@ with open(os.path.join(dst, '_redirects'), 'w', encoding='utf-8', newline='\n') 
 if NOINDEX:
     open(os.path.join(dst, '_headers'), 'w', encoding='utf-8', newline='\n').write(
         '# Test domain: keep it out of search engines (the canonical site is www.jds-sommer.de)\n/*\n  X-Robots-Tag: noindex\n')
-print(f'copied {n} files, cleaned {links} links')
+print(f'copied {n} files, cleaned {links} links' + (f', {len(REVIEW)} review pages left out, {len(GATED)} links to them pointed back' if REVIEW else ''))

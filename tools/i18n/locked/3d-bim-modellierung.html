@@ -340,6 +340,58 @@
       </div>
     </section>
 
+    <!-- LOD TABLE -->
+    <section class="section lodt" id="lod">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__line"></span>Level of Development · LOD 100–500</p>
+          <h2 class="h2">Welches LOD <em>für welchen Zweck</em>?</h2>
+          <p class="section-head__lead">Lieferumfang, typische Toleranzen und Einsatzbereiche im Überblick. LOD, LOI und Toleranzen legen wir vor Modellierungsbeginn verbindlich mit Ihnen fest.</p>
+        </header>
+        <div class="lodt__wrap" data-reveal>
+          <table class="lodt__table">
+            <caption class="visually-hidden">LOD 100 bis LOD 500: Lieferumfang, typische Toleranzen und Einsatzbereiche</caption>
+            <thead>
+              <tr><th scope="col">LOD</th><th scope="col">Was modelliert wird</th><th scope="col">Typische Toleranz*</th><th scope="col">Typischer Einsatz</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="lodt__lod">LOD 100</span></th>
+                <td data-label="Was modelliert wird">Massenmodell: Gebäudehülle, Geschosse und Volumen als einfache Körper</td>
+                <td data-label="Typische Toleranz*"><span class="lodt__tol">± 50–100 mm</span></td>
+                <td data-label="Typischer Einsatz">Machbarkeitsstudien, Flächen- und Volumenabschätzung</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="lodt__lod">LOD 200</span></th>
+                <td data-label="Was modelliert wird">Generische Bauteile (Wände, Decken, Dächer, Öffnungen) mit ungefährer Größe und Lage</td>
+                <td data-label="Typische Toleranz*"><span class="lodt__tol">± 30–50 mm</span></td>
+                <td data-label="Typischer Einsatz">Vorentwurf, Flächen- und Raumplanung, CAFM-Grundlage</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="lodt__lod">LOD 300</span></th>
+                <td data-label="Was modelliert wird">Exakte Geometrie: reale Wandstärken, Bauteiltypen, Türen, Fenster, Treppen, Stützen</td>
+                <td data-label="Typische Toleranz*"><span class="lodt__tol">± 15–20 mm</span></td>
+                <td data-label="Typischer Einsatz">Umbau und Sanierung, Genehmigungs- und Ausführungsplanung, Mengenermittlung</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="lodt__lod">LOD 400</span></th>
+                <td data-label="Was modelliert wird">Fertigungsreife Details: Anschlüsse, TGA-Komponenten und Ausrüstung mit Herstellerangaben</td>
+                <td data-label="Typische Toleranz*"><span class="lodt__tol">± 5–10 mm</span></td>
+                <td data-label="Typischer Einsatz">Vorfertigung, Montage, Kollisionsprüfung</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="lodt__lod">LOD 500</span></th>
+                <td data-label="Was modelliert wird">Vor Ort verifiziertes Bestandsmodell mit Betriebsattributen (LOI)</td>
+                <td data-label="Typische Toleranz*"><span class="lodt__tol">im Rahmen der Scan-Genauigkeit</span></td>
+                <td data-label="Typischer Einsatz">Facility Management, Betrieb, digitaler Zwilling</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lodt__note">* Richtwerte. Die erreichbare Toleranz hängt von Punktdichte, Registrierung und Scanner-Genauigkeit ab; bei orthogonaler (idealisierter) Modellierung vereinbaren wir die zulässigen Abweichungen mit Ihnen.</p>
+      </div>
+    </section>
+
     <!-- FAQ -->
     <section class="section faq" id="faq">
       <div class="container faq__grid">
@@ -358,8 +410,16 @@
               <div class="faq__a"><p>Das hängt entscheidend vom Verwendungszweck des Modells ab – und genau das klären wir gemeinsam vor Projektstart. Benötigen Sie lediglich ein schlankes Störkantenmodell zur Platz- und Einbringprüfung einer neuen Großanlage in eine bestehende Fabrikhalle, reicht eine geringere Punktdichte. Für hochkomplexe Technikzentralen – etwa in der Wasseraufbereitung, wo jede Pumpe, Armatur und Flanschverbindung abgebildet werden muss – ist dagegen ein hochauflösender, sauber registrierter Scan ohne Störeinflüsse wie Maschinenvibrationen oder starke Spiegelungen entscheidend. Wir prüfen Ihre Punktwolke vorab kostenlos und beraten Sie oder Ihren Vermesser zur optimalen Scan-Güte.</p></div>
             </details>
             <details class="faq__item">
-              <summary><span>Welche Punktwolken-Formate verarbeiten Sie – und wie gehen Sie mit sehr großen Datenmengen um?</span><i class="faq__icon" aria-hidden="true"></i></summary>
-              <div class="faq__a"><p>Wir arbeiten standardmäßig mit E57-Daten sowie nativen Autodesk-ReCap-Formaten (RCP/RCS) und weiteren gängigen Laserscan-Formaten. Gerade bei großen Industriehallen oder mehrgeschossigen Gebäudekomplexen stößt die Konvertierung riesiger E57-Dateien in ReCap oft an Systemgrenzen. Wir teilen, bereinigen und strukturieren große Punktwolken fachgerecht in sinnvolle Teilbereiche, bevor die eigentliche Modellierung in Revit startet – vorausgesetzt, die einzelnen Scan-Standpunkte (Außenhülle, Treppenhäuser, Flure und Geschosse) wurden vorab sauber registriert.</p></div>
+              <summary><span>Was kostet Scan-to-BIM pro Quadratmeter?</span><i class="faq__icon" aria-hidden="true"></i></summary>
+              <div class="faq__a"><p>Ein belastbarer Quadratmeterpreis hängt von drei Faktoren ab: dem gewünschten LOD/LOI, der Zahl der Fachdisziplinen (Architektur, Tragwerk, TGA) und der Qualität der Punktwolke. Wir kalkulieren deshalb einen verbindlichen Festpreis auf Basis der Bruttogrundfläche (BGF). Als Richtwert: Ein Einfamilienhaus oder ein einzelnes Bestandsgeschoss in LOD 200–300 beginnt bei 950,- € netto, mehrgeschossige Wohn-, Büro- oder Verwaltungsgebäude bei 2.400,- € netto. Senden Sie uns Ihre Punktwolke oder einen Ausschnitt – nach einer kostenlosen Vorabprüfung erhalten Sie ein Festpreisangebot.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary><span>Welches LOD (LOD 200 vs. LOD 300) brauche ich für Umbau und Sanierung?</span><i class="faq__icon" aria-hidden="true"></i></summary>
+              <div class="faq__a"><p>Für die meisten Umbau- und Sanierungsprojekte ist LOD 300 die richtige Wahl: Wände, Decken, Öffnungen, Treppen und Stützen werden mit exakter Geometrie, realen Wandstärken und Bauteiltypen modelliert – eine belastbare Grundlage für Entwurfs-, Genehmigungs- und Ausführungsplanung, Mengenermittlung und Kollisionsprüfung. LOD 200 genügt, wenn Sie das Modell für Machbarkeitsstudien, Raumprogramme oder eine erste Massenermittlung benötigen; Bauteile werden dann generisch mit ungefährer Größe und Lage abgebildet. Für Technikzentralen und die TGA-Planung empfehlen wir zusätzlich LOD 300–400 für die relevanten Gewerke. Die LOD-Tabelle auf dieser Seite zeigt Lieferumfang und typische Toleranzen jeder Stufe.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary><span>Welche Punktwolken-Formate werden unterstützt (E57, RCP, LAS, PTS) – und wie gehen Sie mit sehr großen Datenmengen um?</span><i class="faq__icon" aria-hidden="true"></i></summary>
+              <div class="faq__a"><p>Wir arbeiten standardmäßig mit E57, den nativen Autodesk-ReCap-Formaten RCP/RCS, LAS und PTS sowie weiteren gängigen Laserscan-Formaten. Gerade bei großen Industriehallen oder mehrgeschossigen Gebäudekomplexen stößt die Konvertierung riesiger E57-Dateien in ReCap oft an Systemgrenzen. Wir teilen, bereinigen und strukturieren große Punktwolken fachgerecht in sinnvolle Teilbereiche, bevor die eigentliche Modellierung in Revit startet – vorausgesetzt, die einzelnen Scan-Standpunkte (Außenhülle, Treppenhäuser, Flure und Geschosse) wurden vorab sauber registriert.</p></div>
             </details>
             <details class="faq__item">
               <summary><span>Modellieren Sie exakt „as-built“ nach der Punktwolke oder orthogonal idealisiert?</span><i class="faq__icon" aria-hidden="true"></i></summary>

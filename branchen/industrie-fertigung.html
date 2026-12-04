@@ -30,6 +30,7 @@
   <meta name="twitter:site" content="@JDS_Sommer">
   <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/favicon-48.png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <script defer src="../assets/js/consent.js" data-ga4="G-ZPBSYJC3V3"></script>
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -68,7 +69,26 @@
    "@id": "https://www.jds-sommer.de/#organization",
    "name": "JDS SOMMER GmbH",
    "url": "https://www.jds-sommer.de/",
-   "logo": "https://www.jds-sommer.de/assets/img/jds-logo-512.png"
+   "logo": "https://www.jds-sommer.de/assets/img/jds-logo-512.png",
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Germany"
+    },
+    {
+     "@type": "Country",
+     "name": "Austria"
+    },
+    {
+     "@type": "Country",
+     "name": "Switzerland"
+    }
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/company/jds-sommer-gmbh",
+    "https://www.facebook.com/jdssommer.gmbh/",
+    "https://www.instagram.com/jds_sommer/"
+   ]
   },
   {
    "@type": "BreadcrumbList",
@@ -91,6 +111,48 @@
      "position": 3,
      "name": "Industrie & Fertigung",
      "item": "https://www.jds-sommer.de/branchen/industrie-fertigung"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.jds-sommer.de/branchen/industrie-fertigung#faq",
+   "inLanguage": "de",
+   "isPartOf": {
+    "@id": "https://www.jds-sommer.de/branchen/industrie-fertigung#webpage"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Können Sie ein Maschinenteil ohne Zeichnung modellieren?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Wir scannen physische Bauteile bis 150 cm im eigenen Haus oder verarbeiten Ihre 3D-Scandaten, STL-Netze und technischen Zeichnungen zu präzisen 3D-CAD-Modellen – geliefert als STEP, IGES, Solid Edge oder Autodesk Inventor und auf Wunsch mit Fertigungszeichnungen. Die Modellierung eines Bauteils bis 40 cm Kantenlänge beginnt bei 250 € zzgl. MwSt."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Können Sie CAD-Dateien aus verschiedenen Systemen zusammenführen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Wir bringen Zeichnungen aus verschiedenen Jahrzehnten und CAD-Systemen auf einen einheitlichen Layer- und Zeichnungsstandard und liefern sie in dem Format, mit dem Sie arbeiten, zum Beispiel AutoCAD DWG, STEP, IGES, Inventor oder SolidEdge."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kann ich die CAD- und BIM-Qualität vorab unverbindlich testen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja, gerne. Wir prüfen Ihre Ausgangsdaten vorab und erstellen auf Wunsch kostenfrei und unverbindlich ein Muster – wahlweise als 2D-CAD-Ausschnitt Ihres Plans oder als modellierten Teilbereich in 3D bzw. BIM (z. B. auf Basis Ihrer Punktwolke), exakt nach Ihren Vorgaben und Richtlinien."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wie übermittle ich Ihnen meine Bestandsdaten oder Pläne?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Digitale Dateien, Scans oder Punktwolken senden Sie uns bequem per E-Mail – für größere Datenmengen stellen wir Ihnen gerne einen geschützten Upload-Link zur Verfügung. Papieroriginale schicken Sie uns einfach per Post; nach Projektabschluss erhalten Sie diese selbstverständlich kostenfrei zurück."
+     }
     }
    ]
   }
@@ -223,11 +285,11 @@
                       <span>Übersicht <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
                     </a>
                     <ul class="svc3__links">
-                      <li><a href="../2d-cad-digitalisierung.html#drawing-to-cad-conversion" data-svc3-show="2d-drawing-to-cad-conversion"><span>Papier/PDF zu CAD</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
-                      <li><a href="../2d-cad-digitalisierung.html#cafm-data-preparation" data-svc3-show="2d-cafm-data-preparation"><span>CAFM-Datenaufbereitung</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
-                      <li><a href="../2d-cad-digitalisierung.html#scan-to-cad" data-svc3-show="2d-scan-to-cad"><span>Punktwolke zu 2D-CAD</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
-                      <li><a href="../2d-cad-digitalisierung.html#cad-from-engineering-drawings" data-svc3-show="2d-cad-from-engineering"><span>2D-CAD-Konstruktionszeichnungen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
-                      <li><a href="../2d-cad-digitalisierung.html#cad-restructuring" data-svc3-show="2d-cad-restructuring"><span>CAD-Umstrukturierung &amp; Standardisierung</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+                      <li><a href="../2d-cad-digitalisierung/papier-pdf-zu-cad.html" data-svc3-show="2d-drawing-to-cad-conversion"><span>Papier/PDF zu CAD</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+                      <li><a href="../2d-cad-digitalisierung/cafm-datenaufbereitung.html" data-svc3-show="2d-cafm-data-preparation"><span>CAFM-Datenaufbereitung</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+                      <li><a href="../2d-cad-digitalisierung/punktwolke-zu-2d-cad.html" data-svc3-show="2d-scan-to-cad"><span>Punktwolke zu 2D-CAD</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+                      <li><a href="../2d-cad-digitalisierung/2d-cad-konstruktionszeichnungen.html" data-svc3-show="2d-cad-from-engineering"><span>2D-CAD-Konstruktionszeichnungen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+                      <li><a href="../2d-cad-digitalisierung/cad-umstrukturierung-standardisierung.html" data-svc3-show="2d-cad-restructuring"><span>CAD-Umstrukturierung &amp; Standardisierung</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
                     </ul>
                   </div>
                   <div class="svc3__pane" data-svc3-pane="1">
@@ -236,10 +298,10 @@
                       <span>Übersicht <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
                     </a>
                     <ul class="svc3__links">
-                      <li><a href="../3d-bim-modellierung.html#scan-to-bim" data-svc3-show="3d-scan-to-bim"><span>Scan-to-BIM-Dienstleistungen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
-                      <li><a href="../3d-bim-modellierung.html#cad-to-bim" data-svc3-show="3d-cad-to-bim"><span>CAD-to-BIM-Dienstleistungen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
-                      <li><a href="../3d-bim-modellierung.html#as-built-bim" data-svc3-show="3d-as-built-bim"><span>Bestands-BIM-Modellierung</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
-                      <li><a href="../3d-bim-modellierung.html#industrial-facility-modelling" data-svc3-show="3d-industrial-facility-modelling"><span>BIM-Modellierung von Industrieanlagen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+                      <li><a href="../3d-bim-modellierung/scan-to-bim.html" data-svc3-show="3d-scan-to-bim"><span>Scan-to-BIM-Dienstleistungen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+                      <li><a href="../3d-bim-modellierung/cad-to-bim.html" data-svc3-show="3d-cad-to-bim"><span>CAD-to-BIM-Dienstleistungen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+                      <li><a href="../3d-bim-modellierung/bestands-bim-modellierung.html" data-svc3-show="3d-as-built-bim"><span>Bestands-BIM-Modellierung</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+                      <li><a href="../3d-bim-modellierung/bim-modellierung-industrieanlagen.html" data-svc3-show="3d-industrial-facility-modelling"><span>BIM-Modellierung von Industrieanlagen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
                     </ul>
                   </div>
                   <div class="svc3__pane" data-svc3-pane="2">
@@ -365,11 +427,11 @@
                   <span><strong>2D-CAD-Digitalisierung</strong><small>Pläne, Zeichnungen und Scans zu bearbeitbarem DWG</small></span>
                 </a>
                 <ul class="nav-dd__list">
-                  <li><a href="../2d-cad-digitalisierung.html#drawing-to-cad-conversion">Papier/PDF zu CAD</a></li>
-                  <li><a href="../2d-cad-digitalisierung.html#cafm-data-preparation">CAFM-Datenaufbereitung</a></li>
-                  <li><a href="../2d-cad-digitalisierung.html#scan-to-cad">Punktwolke zu 2D-CAD</a></li>
-                  <li><a href="../2d-cad-digitalisierung.html#cad-from-engineering-drawings">2D-CAD-Konstruktionszeichnungen</a></li>
-                  <li><a href="../2d-cad-digitalisierung.html#cad-restructuring">CAD-Umstrukturierung &amp; Standardisierung</a></li>
+                  <li><a href="../2d-cad-digitalisierung/papier-pdf-zu-cad.html">Papier/PDF zu CAD</a></li>
+                  <li><a href="../2d-cad-digitalisierung/cafm-datenaufbereitung.html">CAFM-Datenaufbereitung</a></li>
+                  <li><a href="../2d-cad-digitalisierung/punktwolke-zu-2d-cad.html">Punktwolke zu 2D-CAD</a></li>
+                  <li><a href="../2d-cad-digitalisierung/2d-cad-konstruktionszeichnungen.html">2D-CAD-Konstruktionszeichnungen</a></li>
+                  <li><a href="../2d-cad-digitalisierung/cad-umstrukturierung-standardisierung.html">CAD-Umstrukturierung &amp; Standardisierung</a></li>
                 </ul>
               </div>
               <div class="nav-dd__col">
@@ -378,10 +440,10 @@
                   <span><strong>3D- &amp; BIM-Modellierung</strong><small>Aus Punktwolken, CAD-Dateien und Bauteilen</small></span>
                 </a>
                 <ul class="nav-dd__list">
-                  <li><a href="../3d-bim-modellierung.html#scan-to-bim">Scan-to-BIM-Dienstleistungen</a></li>
-                  <li><a href="../3d-bim-modellierung.html#cad-to-bim">CAD-to-BIM-Dienstleistungen</a></li>
-                  <li><a href="../3d-bim-modellierung.html#as-built-bim">Bestands-BIM-Modellierung</a></li>
-                  <li><a href="../3d-bim-modellierung.html#industrial-facility-modelling">BIM-Modellierung von Industrieanlagen</a></li>
+                  <li><a href="../3d-bim-modellierung/scan-to-bim.html">Scan-to-BIM-Dienstleistungen</a></li>
+                  <li><a href="../3d-bim-modellierung/cad-to-bim.html">CAD-to-BIM-Dienstleistungen</a></li>
+                  <li><a href="../3d-bim-modellierung/bestands-bim-modellierung.html">Bestands-BIM-Modellierung</a></li>
+                  <li><a href="../3d-bim-modellierung/bim-modellierung-industrieanlagen.html">BIM-Modellierung von Industrieanlagen</a></li>
                 </ul>
               </div>
               <div class="nav-dd__col" data-local-only>
@@ -567,21 +629,21 @@
                 <summary><i class="m-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 12h6v8M10 4v4M14 12h6M10 12a4 4 0 0 1 4-4"/></svg></i>2D-CAD-Digitalisierung</summary>
                 <div class="m-sub__list">
                   <a href="../2d-cad-digitalisierung.html" data-nav="2d">Übersicht</a>
-                  <a href="../2d-cad-digitalisierung.html#drawing-to-cad-conversion">Papier/PDF zu CAD</a>
-                  <a href="../2d-cad-digitalisierung.html#cafm-data-preparation">CAFM-Datenaufbereitung</a>
-                  <a href="../2d-cad-digitalisierung.html#scan-to-cad">Punktwolke zu 2D-CAD</a>
-                  <a href="../2d-cad-digitalisierung.html#cad-from-engineering-drawings">2D-CAD-Konstruktionszeichnungen</a>
-                  <a href="../2d-cad-digitalisierung.html#cad-restructuring">CAD-Umstrukturierung &amp; Standardisierung</a>
+                  <a href="../2d-cad-digitalisierung/papier-pdf-zu-cad.html">Papier/PDF zu CAD</a>
+                  <a href="../2d-cad-digitalisierung/cafm-datenaufbereitung.html">CAFM-Datenaufbereitung</a>
+                  <a href="../2d-cad-digitalisierung/punktwolke-zu-2d-cad.html">Punktwolke zu 2D-CAD</a>
+                  <a href="../2d-cad-digitalisierung/2d-cad-konstruktionszeichnungen.html">2D-CAD-Konstruktionszeichnungen</a>
+                  <a href="../2d-cad-digitalisierung/cad-umstrukturierung-standardisierung.html">CAD-Umstrukturierung &amp; Standardisierung</a>
                 </div>
               </details>
               <details class="m-sub" name="m-services">
                 <summary><i class="m-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></i>3D- &amp; BIM-Modellierung</summary>
                 <div class="m-sub__list">
                   <a href="../3d-bim-modellierung.html" data-nav="3d">Übersicht</a>
-                  <a href="../3d-bim-modellierung.html#scan-to-bim">Scan-to-BIM-Dienstleistungen</a>
-                  <a href="../3d-bim-modellierung.html#cad-to-bim">CAD-to-BIM-Dienstleistungen</a>
-                  <a href="../3d-bim-modellierung.html#as-built-bim">Bestands-BIM-Modellierung</a>
-                  <a href="../3d-bim-modellierung.html#industrial-facility-modelling">BIM-Modellierung von Industrieanlagen</a>
+                  <a href="../3d-bim-modellierung/scan-to-bim.html">Scan-to-BIM-Dienstleistungen</a>
+                  <a href="../3d-bim-modellierung/cad-to-bim.html">CAD-to-BIM-Dienstleistungen</a>
+                  <a href="../3d-bim-modellierung/bestands-bim-modellierung.html">Bestands-BIM-Modellierung</a>
+                  <a href="../3d-bim-modellierung/bim-modellierung-industrieanlagen.html">BIM-Modellierung von Industrieanlagen</a>
                 </div>
               </details>
               <details class="m-sub" name="m-services">
@@ -743,7 +805,7 @@
           <p class="section-head__lead">Alle Leistungen lassen sich flexibel kombinieren – und jedes Projekt startet auf Wunsch mit einer kostenlosen Vorabprüfung und Musterdatei.</p>
         </header>
         <div class="ind-svc-grid">
-          <a href="../2d-cad-digitalisierung.html#drawing-to-cad-conversion" class="ind-svc" data-reveal-item>
+          <a href="../2d-cad-digitalisierung/papier-pdf-zu-cad.html" class="ind-svc" data-reveal-item>
             <span class="ind-svc__tag">2D</span>
             <span class="ind-svc__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5v2.5"/><path d="M14 21l.8-3.2 5.4-5.4 2.4 2.4-5.4 5.4z"/></svg></span>
             <h3>Zeichnungen zu CAD</h3>
@@ -757,7 +819,7 @@
             <p>Bauteile im eigenen Haus gescannt und als STEP oder natives CAD modelliert, mit Fertigungszeichnungen.</p>
             <span class="ind-card__more">Mehr erfahren <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a href="../3d-bim-modellierung.html#industrial-facility-modelling" class="ind-svc" data-reveal-item>
+          <a href="../3d-bim-modellierung/bim-modellierung-industrieanlagen.html" class="ind-svc" data-reveal-item>
             <span class="ind-svc__tag">3D</span>
             <span class="ind-svc__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V11l5 3v-3l5 3V8h3V3h3v18"/><path d="M2 21h20"/><path d="M7 18h2M12 18h2"/></svg></span>
             <h3>Modellierung von Industrieanlagen</h3>
@@ -1093,6 +1155,7 @@
         <li><a href="../agb.html">AGB</a></li>
         <li><a href="../impressum.html">Impressum</a></li>
         <li><a href="../datenschutz.html">Datenschutz</a></li>
+        <li class="footer__cookie-item"><button type="button" class="footer__cookie" data-cookie-settings>Cookie-Einstellungen</button></li>
       </ul>
     </div>
   </footer>

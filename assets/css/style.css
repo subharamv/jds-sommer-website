@@ -2189,18 +2189,30 @@ html:not([data-header-design="v1"]) .hero-switch [data-header-link="v2"] small {
 
 /* ---------- Cookie consent (assets/js/consent.js, only when GA4 is set up) ---------- */
 .cookie-consent {
-  position: fixed; left: 16px; bottom: 16px; z-index: 300;
-  width: min(420px, calc(100vw - 32px)); padding: 22px 22px 18px;
-  background: #fff; color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow-lg);
-  font-size: 14px; line-height: 1.5;
-  opacity: 0; transform: translateY(12px); transition: opacity .35s var(--ease), transform .35s var(--ease);
+  position: fixed; right: 20px; bottom: 20px; z-index: 300;
+  width: min(360px, calc(100vw - 32px)); padding: 26px 24px 22px;
+  background: #fff; color: var(--ink); border-radius: 20px; text-align: center;
+  box-shadow: 0 24px 60px -18px rgba(22, 24, 70, .35), inset 0 0 0 1px var(--line);
+  font-size: 14px; line-height: 1.55;
+  opacity: 0; transform: translateY(16px); transition: opacity .35s var(--ease), transform .35s var(--ease);
 }
 .cookie-consent.is-on { opacity: 1; transform: none; }
 .cookie-consent[hidden] { display: none; }
-.cookie-consent__title { font-weight: 700; font-size: 16px; margin: 0 0 6px; }
+.cookie-consent__icon { display: block; width: 52px; height: 52px; margin: 0 auto 10px; fill: var(--brand); }
+.cookie-consent__icon circle { fill: #fff; }
+.cookie-consent__title { font-weight: 700; font-size: 19px; letter-spacing: -.01em; margin: 0 0 6px; }
 .cookie-consent__text { margin: 0; color: var(--muted); }
-.cookie-consent__text a { color: var(--brand); text-decoration: underline; }
-.cookie-consent__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.cookie-consent__text a { color: var(--brand); text-decoration: underline; white-space: nowrap; }
+.cookie-consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.cookie-consent__btn {
+  min-height: 44px; padding: 0 14px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer;
+  background: #fff; color: var(--brand-deep); border: 1.5px solid var(--brand-deep); transition: background .2s, color .2s;
+}
+.cookie-consent__btn:hover { background: var(--brand-50); }
+.cookie-consent__btn--accept { background: var(--brand-deep); color: #fff; }
+.cookie-consent__btn--accept:hover { background: var(--brand); color: #fff; }
+.cookie-consent__btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+@media (max-width: 480px) { .cookie-consent { right: 16px; bottom: 16px; } }
 @media (prefers-reduced-motion: reduce) { .cookie-consent { transition: none; } }
 .footer__cookie { padding: 0; border: 0; background: none; font: inherit; color: #d9daf3; cursor: pointer; }
 .footer__cookie:hover { color: #fff; }
@@ -4442,4 +4454,45 @@ html:has(.site-header.is-hidden) .ins-filters { top: 16px; }
 html[lang="de"] h3, html[lang="de"] h4 { hyphens: manual; }
 @media (max-width: 400px) {
   .steps5 h3 { hyphens: auto; }
+}
+
+/* Sub-service pages (e.g. /2d-cad-digitalisierung/papier-pdf-zu-cad) */
+.ind-hero__media--contain img { object-fit: contain; background: #fff; }
+.sub-industries { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 40px; }
+.sub-industries__label { margin: 0; font-weight: 600; color: var(--muted); }
+.sub-industries .ind-svc-links { margin-top: 0; }
+.ind-services--related { background: none; }
+.ind-svc-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .ind-svc-grid--4 { grid-template-columns: 1fr; } }
+/* Use-case cards: icon in the flow above the heading, so long headings and text never run under it */
+.ind-svc--plain .ind-svc__icon { position: static; margin-bottom: 4px; }
+.ind-svc--plain h3 { margin-top: 0; }
+/* Related cards: icon the same size as the number tag beside it */
+.ind-services--related .ind-svc__icon { width: 42px; height: 42px; border-radius: 12px; }
+/* Long German compounds (2D-CAD-Konstruktionszeichnungen) break with a hyphen instead of mid-word */
+html[lang="de"] .ind-svc--sub h3 { hyphens: auto; overflow-wrap: break-word; }
+
+/* ---------- 3D: LOD 100-500 comparison table (client SEO plan 2026-12) ---------- */
+.lodt__wrap { margin-top: clamp(28px, 4vw, 44px); border-radius: var(--radius-lg); background: #fff; box-shadow: inset 0 0 0 1px var(--line), var(--shadow); overflow: hidden; }
+.lodt__table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.lodt__table th, .lodt__table td { padding: 18px 22px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.lodt__table thead th { background: var(--brand-50); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--brand); }
+.lodt__table tbody tr:last-child > * { border-bottom: 0; }
+.lodt__table tbody tr { transition: background-color .3s var(--ease); }
+.lodt__table tbody tr:hover { background: var(--bg-soft); }
+.lodt__table tbody th { width: 1%; white-space: nowrap; }
+.lodt__table td { color: var(--text); }
+.lodt__lod { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--gradient); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .02em; }
+.lodt__table tbody tr:nth-child(3) .lodt__lod { background: var(--red); }
+.lodt__tol { color: var(--brand-deep); font-weight: 700; }
+.lodt__table td:nth-child(3) { min-width: 9em; }
+.lodt__note { margin-top: 16px; font-size: 14px; color: var(--muted); }
+@media (max-width: 900px) {
+  .lodt__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .lodt__table tr { display: block; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+  .lodt__table tbody tr:last-child { border-bottom: 0; }
+  .lodt__table th, .lodt__table td { display: block; width: auto; padding: 0; border: 0; }
+  .lodt__table td { margin-top: 10px; }
+  .lodt__table td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--brand); }
+  .lodt__tol { white-space: normal; }
 }

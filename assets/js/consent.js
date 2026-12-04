@@ -16,15 +16,15 @@
   var DE = /^de/i.test(root.lang);
   var T = DE ? {
     label: 'Cookie-Einstellungen',
-    title: 'Darf Google Analytics mitzählen?',
-    text: 'Mit Ihrer Zustimmung setzen wir Google Analytics ein, um zu sehen, welche Seiten gelesen werden, und die Website zu verbessern. Dabei werden Cookies gesetzt und Daten an Google übermittelt. Ohne Zustimmung bleibt es bei technisch notwendigen Daten.',
+    title: 'Wir verwenden Cookies',
+    text: 'Mit Ihrer Zustimmung nutzen wir Google Analytics, um unsere Website zu verbessern. Dabei werden Cookies gesetzt und Daten an Google übermittelt.',
     policy: 'Datenschutzerklärung',
     accept: 'Akzeptieren',
     reject: 'Ablehnen'
   } : {
     label: 'Cookie settings',
-    title: 'May Google Analytics count your visit?',
-    text: 'With your consent we use Google Analytics to see which pages are read and to improve the website. It sets cookies and sends data to Google. Without consent, only technically necessary data is used.',
+    title: 'We use cookies',
+    text: 'With your consent we use Google Analytics to improve our website. This sets cookies and sends data to Google.',
     policy: 'Privacy policy',
     accept: 'Accept',
     reject: 'Decline'
@@ -37,13 +37,13 @@
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
-  gtag('cookie-consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
 
   var loaded = false;
   function loadGA() {
     if (loaded) return;
     loaded = true;
-    gtag('cookie-consent', 'update', { analytics_storage: 'granted' });
+    gtag('consent', 'update', { analytics_storage: 'granted' });
     gtag('js', new Date());
     gtag('config', GA4, { anonymize_ip: true });
     var s = document.createElement('script');
@@ -68,7 +68,7 @@
   function clearGA() {
     // Stop GA first, or it writes its session cookie again before the reload
     window['ga-disable-' + GA4] = true;
-    gtag('cookie-consent', 'update', { analytics_storage: 'denied' });
+    gtag('consent', 'update', { analytics_storage: 'denied' });
     document.cookie.split(';').forEach(function (c) {
       var name = c.split('=')[0].trim();
       if (!/^_ga/.test(name)) return;
@@ -82,8 +82,8 @@
 
   var box;
   function policyHref() {
-    var a = document.querySelector('.footer__legal a[href*="privacy-policy"]');
-    return a ? a.getAttribute('href') : (DE ? '../' : '') + 'privacy-policy.html';
+    var a = document.querySelector('.footer__legal a[href*="privacy-policy"], .footer__legal a[href*="datenschutz"]');
+    return a ? a.getAttribute('href') : (DE ? '/datenschutz' : '/en/privacy-policy');
   }
   function show(focus) {
     if (!box) {
@@ -95,12 +95,13 @@
       box.setAttribute('aria-labelledby', 'cookie-consent-title');
       box.setAttribute('data-lenis-prevent', '');
       box.innerHTML =
+        '<svg class="cookie-consent__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4a20 20 0 1 0 20 20 6 6 0 0 1-7-6 6 6 0 0 1-6-7 6 6 0 0 1-7-7z"/><circle cx="16" cy="18" r="2.6"/><circle cx="27" cy="27" r="2.6"/><circle cx="16" cy="31" r="2.2"/><circle cx="33" cy="35" r="2"/><circle cx="24" cy="15" r="1.6"/></svg>' +
         '<p class="cookie-consent__title" id="cookie-consent-title">' + T.title + '</p>' +
         '<p class="cookie-consent__text">' + T.text + ' <a href="' + policyHref() + '">' + T.policy + '</a></p>' +
         '<div class="cookie-consent__actions">' +
           // Same weight for both choices: declining must be as easy as accepting
-          '<button type="button" class="btn btn--dark btn--sm" data-consent="denied">' + T.reject + '</button>' +
-          '<button type="button" class="btn btn--dark btn--sm" data-consent="granted">' + T.accept + '</button>' +
+          '<button type="button" class="cookie-consent__btn" data-consent="denied">' + T.reject + '</button>' +
+          '<button type="button" class="cookie-consent__btn cookie-consent__btn--accept" data-consent="granted">' + T.accept + '</button>' +
         '</div>';
       box.addEventListener('click', function (e) {
         var b = e.target.closest('[data-consent]');
