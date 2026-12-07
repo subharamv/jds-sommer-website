@@ -1420,14 +1420,18 @@
       if (!moved) { moved = true; track.classList.add('is-dragging'); }
       track.scrollLeft = dn.left - dx;
     }
-    function onDragEnd() {
+    function onDragEnd(e) {
       if (!dn) return;
-      var was = moved; dn = null;
+      var was = moved, dx = e && e.clientX != null ? e.clientX - dn.x : 0; dn = null;
       track.classList.remove('is-dragging');
-      if (was) {
-        var snapTo = Math.round(track.scrollLeft / step()) * step();
-        track.scrollTo({ left: snapTo, behavior: reduceMotion ? 'auto' : 'smooth' });
-      }
+      if (!was) return;
+      // Snap in the direction of the drag: a short flick moves on to the next card instead of springing back
+      var w = step(), max = track.scrollWidth - track.clientWidth;
+      var idx = Math.round(track.scrollLeft / w + (dx < 0 ? 0.4 : -0.4));
+      var target = Math.max(0, Math.min(max, idx * w));
+      track.style.scrollSnapType = 'none';
+      track.scrollTo({ left: target, behavior: reduceMotion ? 'auto' : 'smooth' });
+      setTimeout(function () { track.style.scrollSnapType = ''; }, reduceMotion ? 0 : 450);
     }
     track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 
