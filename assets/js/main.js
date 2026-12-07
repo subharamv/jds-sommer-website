@@ -1403,6 +1403,34 @@
     window.addEventListener('resize', onScroll);
     sync();
 
+    // Click-and-drag with a mouse (touch and trackpads already scroll natively)
+    var dn = null, moved = false;
+    track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dn = { x: e.clientX, left: track.scrollLeft }; moved = false;
+    });
+    window.addEventListener('pointermove', onDragMove);
+    window.addEventListener('pointerup', onDragEnd);
+    window.addEventListener('pointercancel', onDragEnd);
+    function onDragMove(e) {
+      if (!dn) return;
+      var dx = e.clientX - dn.x;
+      if (!moved && Math.abs(dx) < 5) return;
+      if (!moved) { moved = true; track.classList.add('is-dragging'); }
+      track.scrollLeft = dn.left - dx;
+    }
+    function onDragEnd() {
+      if (!dn) return;
+      var was = moved; dn = null;
+      track.classList.remove('is-dragging');
+      if (was) {
+        var snapTo = Math.round(track.scrollLeft / step()) * step();
+        track.scrollTo({ left: snapTo, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+    }
+    track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
     // data-row-auto (industry pages): advance one card every few seconds, back to the start after the last one.
     // Pauses while hovered, focused, off screen or with the tab hidden; never runs with reduced motion.
     var auto = 0, hovering = false, focused = false, visible = false, io = null;
@@ -1422,7 +1450,7 @@
         else track.scrollBy({ left: step(), behavior: 'smooth' });
       }, 4000);
     }
-    pageCleanups.push(function () { cancelAnimationFrame(raf); window.removeEventListener('resize', onScroll); clearInterval(auto); if (io) io.disconnect(); });
+    pageCleanups.push(function () { cancelAnimationFrame(raf); window.removeEventListener('resize', onScroll); window.removeEventListener('pointermove', onDragMove); window.removeEventListener('pointerup', onDragEnd); window.removeEventListener('pointercancel', onDragEnd); clearInterval(auto); if (io) io.disconnect(); });
   }
 
   /* ---------- Form subject prefill ---------- */
