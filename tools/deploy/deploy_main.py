@@ -48,6 +48,13 @@ try:
 except FileNotFoundError:
     old = {}
 changed = sorted(f for f, h in files.items() if ALL or old.get(f) != h)
+ONLY = [a[7:] for a in sys.argv if a.startswith('--only=')]      # --only=path1,path2: upload just these files
+if ONLY:
+    want = {x.strip() for a in ONLY for x in a.split(',') if x.strip()}
+    missing = want - set(files)
+    if missing:
+        sys.exit('--only: not in the staged site: ' + ', '.join(sorted(missing)))
+    changed = sorted(f for f in want if ALL or old.get(f) != files[f])
 gone = sorted(set(old) - set(files))
 print(f'{len(files)} files staged, {len(changed)} new or changed' + (f', {len(gone)} no longer in the site' if gone else ''))
 for f in changed:
