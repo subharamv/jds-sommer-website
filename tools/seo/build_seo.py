@@ -120,6 +120,8 @@ PAGES = [
     ('wissen/zeichnungen-fuer-die-digitalisierung-vorbereiten.html', 'de', 'article-preparing-drawings'),
     ('en/insights/how-much-does-scan-to-bim-cost.html', 'en', 'article-scan-to-bim-cost'),
     ('insights/was-kostet-scan-to-bim.html', 'de', 'article-scan-to-bim-cost'),
+    ('en/insights/convert-pdf-to-dwg-cost.html', 'en', 'article-pdf-to-dwg-cost'),
+    ('insights/pdf-in-dwg-umwandeln-kosten.html', 'de', 'article-pdf-to-dwg-cost'),
     ('en/imprint.html', 'en', 'imprint'),
     ('impressum.html', 'de', 'imprint'),
     ('en/privacy-policy.html', 'en', 'privacy'),
@@ -157,6 +159,17 @@ ARTICLES = {
         'section': {'en': 'Scan-to-BIM', 'de': 'Scan-to-BIM'},
         'keywords': {'en': ['Scan-to-BIM cost', 'Scan-to-BIM pricing', 'point cloud to BIM', 'Level of Development', 'LOD 300', 'BIM modeling', 'MEP'],
                      'de': ['Scan-to-BIM Kosten', 'Was kostet Scan-to-BIM', 'Punktwolke zu BIM', 'Level of Development', 'LOD 300', 'BIM-Modellierung', 'TGA']},
+    },
+    'article-pdf-to-dwg-cost': {
+        'published': '2026-12-07', 'modified': '2026-12-07',
+        'about': 'PDF to DWG conversion (2D CAD digitization)',
+        'hero': ('assets/img/insights/pdf-to-dwg-cost.webp', 1600, 900),
+        'og': ('assets/img/og/pdf-to-dwg-cost.jpg', 1200, 630),
+        'alt': {'en': 'PDF to DWG: a yellowed paper HVAC blueprint with handwritten notes turning into a crisp dark-navy CAD floor plan with glowing DWG layers',
+                'de': 'PDF in DWG: ein vergilbter HKLS-Bauplan mit handschriftlichen Notizen wird zum präzisen CAD-Grundriss mit leuchtenden DWG-Layern'},
+        'section': {'en': '2D CAD', 'de': '2D-CAD'},
+        'keywords': {'en': ['convert PDF to DWG', 'PDF to DWG cost', 'paper drawing to CAD', '2D CAD digitization', 'DWG', 'DXF', 'DGN', 'Allplan', 'CAFM'],
+                     'de': ['PDF in DWG umwandeln', 'PDF in DWG Kosten', 'Papierplan in CAD', '2D-CAD-Digitalisierung', 'DWG', 'DXF', 'DGN', 'Allplan', 'CAFM']},
     },
 }
 AUTHOR = {'@type': 'Organization', '@id': ORIGIN + '#organization', 'name': 'JDS Sommer GmbH', 'url': ORIGIN}
@@ -370,7 +383,7 @@ def schema(file, lang, pair, s):
                       'datePublished': a['published'], 'dateModified': a['modified'],
                       'author': AUTHOR, 'publisher': AUTHOR,
                       'articleSection': a['section'][lang], 'keywords': ', '.join(a['keywords'][lang]),
-                      'about': {'@type': 'Service', 'name': 'Scan-to-BIM', 'provider': {'@id': ORG}},
+                      'about': {'@type': 'Service', 'name': a.get('about', 'Scan-to-BIM'), 'provider': {'@id': ORG}},
                       'mainEntityOfPage': {'@id': url + '#webpage'}, 'isPartOf': {'@id': SITE_ID}})
     data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, indent=1)
     return '<script type="application/ld+json">\n' + data.replace('</', '<\\/') + '\n  </script>'

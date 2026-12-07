@@ -184,14 +184,14 @@
   </url>
   <url>
     <loc>https://www.jds-sommer.de/en/insights</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.jds-sommer.de/en/insights"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.jds-sommer.de/wissen"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jds-sommer.de/wissen"/>
   </url>
   <url>
     <loc>https://www.jds-sommer.de/wissen</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.jds-sommer.de/en/insights"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.jds-sommer.de/wissen"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jds-sommer.de/wissen"/>
@@ -405,6 +405,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.jds-sommer.de/en/insights/how-much-does-scan-to-bim-cost"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.jds-sommer.de/insights/was-kostet-scan-to-bim"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jds-sommer.de/insights/was-kostet-scan-to-bim"/>
+  </url>
+  <url>
+    <loc>https://www.jds-sommer.de/en/insights/convert-pdf-to-dwg-cost</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jds-sommer.de/en/insights/convert-pdf-to-dwg-cost"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.jds-sommer.de/insights/pdf-in-dwg-umwandeln-kosten"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jds-sommer.de/insights/pdf-in-dwg-umwandeln-kosten"/>
+  </url>
+  <url>
+    <loc>https://www.jds-sommer.de/insights/pdf-in-dwg-umwandeln-kosten</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jds-sommer.de/en/insights/convert-pdf-to-dwg-cost"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.jds-sommer.de/insights/pdf-in-dwg-umwandeln-kosten"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jds-sommer.de/insights/pdf-in-dwg-umwandeln-kosten"/>
   </url>
   <url>
     <loc>https://www.jds-sommer.de/en/imprint</loc>

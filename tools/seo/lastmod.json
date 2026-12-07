@@ -180,12 +180,12 @@
   "2026-12-02"
  ],
  "https://www.jds-sommer.de/en/insights": [
-  "0ec2ed958ad1",
-  "2026-12-04"
+  "a2e6b3a68ecf",
+  "2026-12-07"
  ],
  "https://www.jds-sommer.de/wissen": [
-  "cd399e6b614c",
-  "2026-12-04"
+  "8a864f08a946",
+  "2026-12-07"
  ],
  "https://www.jds-sommer.de/en/faq": [
   "a9360f95196d",
@@ -338,5 +338,13 @@
  "https://www.jds-sommer.de/insights/was-kostet-scan-to-bim": [
   "32d329f0268d",
   "2026-12-04"
+ ],
+ "https://www.jds-sommer.de/en/insights/convert-pdf-to-dwg-cost": [
+  "2a52cdf1bc06",
+  "2026-12-07"
+ ],
+ "https://www.jds-sommer.de/insights/pdf-in-dwg-umwandeln-kosten": [
+  "3668df4431b2",
+  "2026-12-07"
  ]
 }

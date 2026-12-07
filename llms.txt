@@ -20,6 +20,8 @@
 ## Insights articles
 - [How Much Does Scan-to-BIM Cost? Key Factors, LOD Levels & Practical Tips](https://www.jds-sommer.de/en/insights/how-much-does-scan-to-bim-cost): typically EUR 1.50 to 8.00 per m² gross floor area, depending on existing point cloud, building/MEP complexity and LOD 200 to 400; minimum fees around EUR 1,500 to 3,000 for small buildings
 - [Was kostet Scan-to-BIM? (German)](https://www.jds-sommer.de/insights/was-kostet-scan-to-bim)
+- [Convert PDF to DWG: Realistic Costs, Workflow & CAD Digitization Tips](https://www.jds-sommer.de/en/insights/convert-pdf-to-dwg-cost): typically EUR 12 to 280 per drawing sheet (simple A4 schematics from EUR 12, architectural plans EUR 50 to 160, large-format MEP/HVAC EUR 160 to 280), priced by information density, not floor area; binding quote within 2 to 3 hours, delivery in 3 to 5 business days, free sample clipping; DWG/DXF, DGN, Allplan
+- [PDF in DWG umwandeln lassen: Kosten, Ablauf & Tipps (German)](https://www.jds-sommer.de/insights/pdf-in-dwg-umwandeln-kosten)
 - [What is CAD Digitalisation?](https://www.jds-sommer.de/en/insights/what-is-cad-digitalisation)
 - [5 Steps to Prepare Your Drawings for Digitalisation](https://www.jds-sommer.de/en/insights/preparing-drawings-for-digitalisation)
 

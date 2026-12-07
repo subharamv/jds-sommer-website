@@ -23,6 +23,7 @@ PAGES = {
     'insights/preparing-drawings-for-digitalisation.html': 'wissen/zeichnungen-fuer-die-digitalisierung-vorbereiten.html',
     # Client flagship article (2026-12-04): German slug under /insights/ as the client asked; its German <main> is locked
     'insights/how-much-does-scan-to-bim-cost.html': 'insights/was-kostet-scan-to-bim.html',
+    'insights/convert-pdf-to-dwg-cost.html': 'insights/pdf-in-dwg-umwandeln-kosten.html',
     'faq.html': 'faq.html',
     'glossary.html': 'glossar.html',
     'industries/index.html': 'branchen/index.html',
