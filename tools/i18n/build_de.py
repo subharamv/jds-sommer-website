@@ -22,7 +22,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(SITE, 'tools', 'seo'))
 from extract import units
 from common import PAGES, switcher, mobile_switcher
-import build_seo
+import build_seo, build_latest
 
 sys.stdout.reconfigure(encoding='utf-8')
 DE = json.load(open(os.path.join(HERE, 'de.json'), encoding='utf-8'))
@@ -73,6 +73,8 @@ def build(en, de, write=True):
     s = open(os.path.join(SITE, 'en', en), encoding='utf-8').read()
     # The SEO block is per page and language: build_seo.py writes it, so it is not translated here
     s = build_seo.strip_block(s)
+    # The latest-insights carousel is rendered per language by build_latest.py
+    s = build_latest.strip(s)
     # Legal pages: the article text is the official German version (tools/i18n/bodies/), not a translation
     body_file = os.path.join(HERE, 'bodies', de)
     if os.path.exists(body_file):
@@ -137,6 +139,7 @@ if __name__ == '__main__':
             print('   ', repr(norm(t)[:110]))
     if not check:
         build_seo.main()
+        build_latest.main()
         # The 404 page takes its German header and footer from the freshly built home page
         import runpy; runpy.run_path(os.path.join(HERE, 'build_404.py'))
     sys.exit(1 if check and total else 0)
