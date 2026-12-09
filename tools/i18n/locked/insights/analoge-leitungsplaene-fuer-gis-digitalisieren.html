@@ -1,0 +1,265 @@
+  <main id="main" data-barba="container" data-barba-namespace="insights">
+
+    <!-- Article Hero -->
+    <section class="article-hero">
+      <div class="article-hero__decor article-hero__decor--1"></div>
+      <div class="article-hero__decor article-hero__decor--2"></div>
+      <div class="container">
+        <a href="../wissen.html" class="article-hero__back">
+          <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          Zurück zu Wissen
+        </a>
+
+        <div class="article-hero__grid">
+          <div class="article-hero__content">
+            <span class="article-hero__badge">Artikel</span>
+            <h1 class="article-hero__title">Analoge Netz- und Trassenpläne für GIS digitalisieren: Kosten, Ablauf und 10 typische Fehler aus der Praxis</h1>
+
+            <div class="article-hero__meta">
+              <div class="article-hero__meta-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <time datetime="2027-01-26">26. Januar 2027</time>
+              </div>
+              <div class="article-hero__meta-item">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span>8 Min. Lesezeit</span>
+              </div>
+              <div class="article-hero__meta-item">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>JDS Sommer GmbH</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="article-hero__media">
+            <div class="article-hero__image">
+              <img src="../assets/img/insights/analog-utility-maps-gis.webp" width="1400" height="788" alt="Splitscreen-Visualisierung: links ein gefalteter, handbeschrifteter analoger Netzplan, rechts die daraus entstandene saubere, farblich gegliederte GIS-Ebene mit Kabeln und Stationen über einem Luftbild" loading="eager" fetchpriority="high" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Article Content -->
+    <section class="container">
+      <div class="article-content">
+        <aside class="article-sidebar">
+          <nav class="article-toc" aria-label="Inhaltsverzeichnis">
+            <p class="article-toc__title">Inhalt</p>
+            <ul class="article-toc__list">
+              <li><a href="#kurzantwort" class="article-toc__link"><span class="article-toc__num">?</span>Kurzantwort</a></li>
+              <li><a href="#kosten" class="article-toc__link"><span class="article-toc__num">1</span>Kosten pro Kartenblatt</a></li>
+              <li><a href="#ablauf" class="article-toc__link"><span class="article-toc__num">2</span>Projektablauf in 5 Schritten</a></li>
+              <li><a href="#fehler" class="article-toc__link"><span class="article-toc__num">3</span>Die 10 häufigsten Fehler</a></li>
+              <li><a href="#faq" class="article-toc__link"><span class="article-toc__num">4</span>Häufige Fragen</a></li>
+              <li><a href="#fazit" class="article-toc__link"><span class="article-toc__num">5</span>Fazit &amp; Gratis-Muster</a></li>
+            </ul>
+          </nav>
+
+          <div class="article-share">
+            <p class="article-share__title">Teilen</p>
+            <div class="article-share__links">
+              <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.jds-sommer.de%2Finsights%2Fanaloge-leitungsplaene-fuer-gis-digitalisieren" class="article-share__btn" target="_blank" rel="noopener" aria-label="Auf LinkedIn teilen">
+                <svg><use href="#i-linkedin"/></svg>
+              </a>
+              <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.jds-sommer.de%2Finsights%2Fanaloge-leitungsplaene-fuer-gis-digitalisieren" class="article-share__btn" target="_blank" rel="noopener" aria-label="Auf Facebook teilen">
+                <svg><use href="#i-facebook"/></svg>
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <article class="article-body">
+          <section class="quick-answer" id="kurzantwort" aria-labelledby="quick-answer-label">
+            <p class="quick-answer__label" id="quick-answer-label">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>
+              Kurzantwort
+            </p>
+            <p class="quick-answer__text">Die fachgerechte Digitalisierung analoger Bestands- und Leitungspläne (z. B. Transparent- oder Folienpläne der Sparten Strom, Wasser, Gas oder Telekommunikation) in georeferenzierte <a href="../gis-infrastrukturdaten.html">GIS</a>-taugliche <a href="../2d-cad-digitalisierung.html">CAD</a>-Daten (AutoCAD DWG/DXF auf Basis der ALK/ALKIS-Flurkarte) kostet in der Praxis meist zwischen <strong>350 € und 650 € netto pro Kartenblatt</strong> (im Praxisschnitt rund <strong>440 € netto pro Netzplan</strong> plus ca. <strong>175 € netto pro Plan</strong> für den separaten Trassenplan). Hochdetaillierte Stationsausschnitte oder Nebenzeichnungen im Maßstab 1:250 liegen je nach Informationsdichte zwischen <strong>200 € und 1.150 € netto pro Detail</strong> (Praxisschnitt rund 560 €). Entscheidend für einen fehlerfreien GIS-Import sind ein <strong>4-Blatt-Pilotprojekt</strong>, hochauflösende Scans direkt vom Original-Transparent sowie eine strikte Trennung zwischen unmaßstäblichem Netzplan (1:500) und lagegetreuem Trassenplan.</p>
+          </section>
+
+          <p>
+            Viele Stadtwerke, Kommunen und Netzbetreiber hüten in ihren Planarchiven noch Dutzende oder Hunderte analoge Transparent- und Folienpläne aus den letzten Jahrzehnten. Sollen diese Bestandsdaten in ein modernes Geoinformationssystem (GIS) überführt werden, reicht ein simples Abzeichnen der Linien nicht aus: Ein GIS benötigt topologisch saubere Polylinien, eindeutige Layer nach Spannungsebene oder Medium, korrekte Kabeleinbindungen an Netzstationen und Verteilerschränken sowie eine klare Trennung zwischen Netzplan und Trassenplan.
+          </p>
+
+          <p>
+            Auf Basis eines realen zweijährigen kommunalen Netz-Digitalisierungsprojekts zeigen wir in diesem Praxisleitfaden, mit welchen Kosten Sie pro Kartenblatt und Stationsdetail rechnen müssen, wie sich Lose (Chargen) und Qualitätsprüfungen optimal organisieren lassen und welche 10 typischen Fehler in der Praxis auftreten. Unsere <a href="../gis-infrastrukturdaten.html">GIS- &amp; Bestandsdaten-Services</a> und die <a href="../2d-cad-digitalisierung.html">2D-CAD-Digitalisierung</a> arbeiten genau nach diesem Vorgehen.
+          </p>
+
+          <h2 id="kosten">
+            <span class="section-num">1</span>
+            Was kostet die GIS-Digitalisierung analoger Netz- und Trassenpläne?
+          </h2>
+
+          <p>
+            Da analoge Bestandspläne von dünn besiedelten Ortsrandlagen bis hin zu hochverdichteten Innenstadt-Knotenpunkten stark variieren, empfiehlt sich eine Abrechnung nach Einzelpreisen je Kartenblatt und Komplexität statt eines starren Einheitspreises.
+          </p>
+
+          <h3>Richtpreise im Überblick (netto)</h3>
+
+          <div class="lodt__wrap article-table">
+            <table class="lodt__table">
+              <caption class="visually-hidden">Richtpreise für die GIS-Digitalisierung analoger Leitungspläne: Leistungsumfang, Preis netto und Aufwand</caption>
+              <thead>
+                <tr><th scope="col">Leistungsumfang / Plantyp</th><th scope="col">Richtpreis netto</th><th scope="col">Typischer Inhalt &amp; Aufwand</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><strong>Pilotprojekt (4 Musterkartenblätter)</strong></th>
+                  <td data-label="Richtpreis netto"><span class="cost-tier cost-tier--low">4.500 € – 7.500 € pauschal</span></td>
+                  <td data-label="Typischer Inhalt &amp; Aufwand">Scannen der Originale, Aufbau nach GIS-Anforderungsdatei, Abstimmung aller Sonderfälle &amp; QS-Regeln</td>
+                </tr>
+                <tr>
+                  <th scope="row"><strong>Netzplan (Maßstab 1:500, inkl. ALK-Einpflegen)</strong></th>
+                  <td data-label="Richtpreis netto"><span class="cost-tier cost-tier--mid">350 € – 650 € / Blatt (Praxisschnitt: ~441 €)</span></td>
+                  <td data-label="Typischer Inhalt &amp; Aufwand">Extrahieren aller Leitungen, Muffen, Hausanschlüsse, Schutzrohre, Bemaßungen &amp; Beschriftungen in die Flurkarte</td>
+                </tr>
+                <tr>
+                  <th scope="row"><strong>Trassenplan-Erstellung (lagegetreue Polylinien je Spannungsebene)</strong></th>
+                  <td data-label="Richtpreis netto"><span class="cost-tier cost-tier--low">140 € – 250 € / Blatt (Praxisschnitt: ~176 €)</span></td>
+                  <td data-label="Typischer Inhalt &amp; Aufwand">Zusammenfassen räumlich zusammenliegender Kabelgruppen zu maßstäblichen Trassenbündern (z. B. MSP &amp; NSP)</td>
+                </tr>
+                <tr>
+                  <th scope="row"><strong>Stationsdetails / Stationsausschnitte (Maßstab 1:250)</strong></th>
+                  <td data-label="Richtpreis netto"><span class="cost-tier cost-tier--high">200 € – 1.150 € / Detail (Praxisschnitt: ~561 €)</span></td>
+                  <td data-label="Typischer Inhalt &amp; Aufwand">Manuelle Neukonstruktion dichter Stations- und Kabelverteiler-Umfelder mit hoher Informationsdichte</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Anonymisiertes Praxisbeispiel: Digitalisierung eines kompletten kommunalen Stromnetzes</h3>
+          <p>
+            In einem zweijährigen Infrastrukturprojekt für ein kommunales Versorgungsunternehmen wurden rund 60 analoge Transparentpläne sowie 31 Stationsausschnitte schrittweise in AutoCAD/GIS-Strukturen überführt. Alle Beträge verstehen sich netto; Namen, Orte und Personen werden nicht genannt.
+          </p>
+          <ul class="cost-tips">
+            <li><strong>Phase 1: Pilotprojekt (4 Kartenblätter).</strong> 5.000,00 € netto für die Ersterfassung der Netzpläne plus 2.000,00 € netto für die Trassenpläne (MSP &amp; NSP) inklusive gemeinsamer Optimierung der GIS-Erfassungsrichtlinie.</li>
+            <li><strong>Phase 2: Hauptprojekt in 10 Chargen (58 Kartenblätter).</strong> 25.574,00 € netto (Ø 440,93 € netto pro Netzplan) für die Digitalisierung und ALK-Einpflege sowie 10.236,00 € netto (Ø 176,48 € netto pro Blatt) für das durchgehende Trassenband. Abgewickelt in 10 überschaubaren Teillieferungen (Chargen à 3 bis 10 Pläne) mit klaren Prüfberichten.</li>
+            <li><strong>Phase 3: Stationsdetails / Stationsausschnitte.</strong> Nach einem 3-teiligen Pilotpaket (288 € bis 990 € pro Detail) folgte die Serien-Erfassung von 31 Stationsausschnitten im Maßstab 1:250 für 17.384,00 € netto (Ø 560,77 € netto pro Detail; Einzelpreise je nach Komplexität zwischen 200 € und 1.152 €).</li>
+          </ul>
+
+          <h2 id="ablauf">
+            <span class="section-num">2</span>
+            Der bewährte Projektablauf in 5 Schritten (inkl. Chargen-Prinzip)
+          </h2>
+
+          <p>
+            Bei mehrjährigen Bestandsdigitalisierungen hat sich ein strukturierter Ablauf mit kurzen Feedbackschleifen bewährt:
+          </p>
+          <ul class="cost-tips">
+            <li><strong>1. Vertraulichkeitserklärung &amp; hochauflösendes Scannen der Originale:</strong> Vorhandene Alt-TIFFs sind bei feinen Bemaßungen oft zu unscharf. Das direkte Einscannen der originalen Transparent- oder Folienpläne mit optimalen Scan-Parametern halbiert Rückfragen und Lesefehler.</li>
+            <li><strong>2. 4-Blatt-Pilotprojekt mit „baubegleitender“ Richtlinien-Schärfung:</strong> Vier repräsentative Kartenblätter (inklusive dichter Kreuzungen und Stationsumfelder) werden komplett erfasst, in einer Fehler- und Widerspruchsliste (FoW) geprüft und genutzt, um offene Interpretationsfragen in der GIS-Richtlinie verbindlich festzuschreiben.</li>
+            <li><strong>3. Aufteilung in Chargen (Lose à 3 bis 10 Kartenblätter):</strong> Statt monatelang auf ein Gesamtpaket zu warten, liefert der CAD-Dienstleister alle 4 bis 6 Wochen eine definierte Charge. Der Netzbetreiber prüft jede Charge zeitnah, korrigiert kleine Widersprüche direkt im Bestand und gibt die Datei für die nächste Charge frei.</li>
+            <li><strong>4. Großräumige Abschlussprüfung des Trassenplans:</strong> Während Netzpläne blattweise geprüft werden können, lässt sich ein Trassenplan erst sinnvoll über ein großes, zusammenhängendes Netzgebiet prüfen, weil Trassen über Kartenblattgrenzen hinweg durchgängig von Station zu Station laufen müssen.</li>
+            <li><strong>5. Nacherfassung der Stationsausschnitte (Maßstab 1:250):</strong> Hochverdichtete Stations- und Verteilerbereiche werden abschließend in einem vergrößerten Maßstabsbezug (ca. 1:250) konstruktiv neu aufgebaut, damit jede Kabellage eindeutig lesbar bleibt.</li>
+          </ul>
+
+          <h2 id="fehler">
+            <span class="section-num">3</span>
+            Die 10 häufigsten Fehler bei der GIS-Digitalisierung analoger Netzpläne
+          </h2>
+
+          <p>
+            Aus der täglichen Projektpraxis von JDS Sommer stammen diese zehn Stolpersteine, die bei Bestandsplänen von Versorgungsunternehmen immer wieder auftreten:
+          </p>
+          <ul class="cost-tips">
+            <li><strong>1. Verwechslung zwischen Netzplan (1:500) und Trassenplan (lagegetreu):</strong> Im klassischen Netzplan (1:500) werden dicht nebeneinanderliegende Kabel bewusst aufgefächert dargestellt, damit man Beschriftungen lesen kann. Sie liegen dort nicht maßstäblich. Im Trassenplan hingegen repräsentiert eine Trassen-Polylinie die echte, eingemessene Trassenmitte im Straßenraum. Liegen zwei Kabelgruppen laut Bemaßung mehr als 1,5 bis 1,7 Meter auseinander (z. B. unterschiedliche Baujahre oder Kabelgräben), müssen sie als zwei getrennte Trassen gezeichnet werden.</li>
+            <li><strong>2. Mittelspannungstrassen enden im Kabelverteilerschrank (VS) statt in einer Netzstation (NST):</strong> Ein fachlicher Klassiker bei der GIS-Plausibilitätsprüfung: Ein Niederspannungs-Verteilerschrank kann keine Mittelspannung aufnehmen. Mittelspannungstrassen müssen topologisch sauber bis in das jeweilige Stationsgebäude (NST/AST) geführt werden.</li>
+            <li><strong>3. „Tote“ (stillgelegte) Kabel und Hausanschlüsse im Trassenplan:</strong> Nicht mehr in Betrieb befindliche Kabel (als „tot“ gekennzeichnet) sowie Hausanschlussleitungen gehören zwar dokumentiert in den Netzplan, sind aber nicht Bestandteil des aktiven Mittel- und Niederspannungs-Trassenplans.</li>
+            <li><strong>4. Gestrichelte Leerrohre mit echten Schutzrohren verwechselt:</strong> In alten Handzeichnungen verlaufen gestrichelte Leerrohr-Linien oft parallel zu einem Leitungsbündel oder überdecken zufällig eine Bemaßungshilfslinie. Das bedeutet nicht zwangsläufig, dass die Kabel darin liegen. Nur eindeutig verrohrte Abschnitte (etwa bei Straßenunterführungen oder zwischen Schachtbauwerken) werden als Schutzrohr mit Kabelbelegung erfasst.</li>
+            <li><strong>5. Fehlende Zählprüfung bei Kabeleinbindungen an Stationen &amp; Verteilern:</strong> Läuft ein Bündel von 10 Kabeln auf einen Kabelverteiler oder eine Netzstation zu, müssen im digitalen Plan auch exakt 10 Kabelpolylinien das Symbol berühren bzw. einbinden.</li>
+            <li><strong>6. Leuchtstellen „eingeschleift“ statt direkt auf dem Kabel gezeichnet:</strong> Bei Straßenbeleuchtungskabeln unterscheidet die Netzdokumentation exakt, ob eine Leuchte direkt auf der durchgehenden Leitung sitzt oder über eine Stichleitung („Einschleifung“) angeschlossen ist. Eine falsche Einschleifung versetzt Leuchtstellen im GIS um mehrere Meter.</li>
+            <li><strong>7. Unterschiede zwischen Rasterbild und Bemaßungszahl:</strong> Altpläne sind oft nicht maßstäblich verzogen (Papier- oder Folienschrumpf). Wenn die angeschriebene Maßzahl (z. B. 2,60 m ab Grundstücksgrenze) vom gescannten Raster abweicht, gilt im Zweifel die Bemaßung. Allerdings muss fachlich geprüft werden, dass Kabel dadurch nicht rechnerisch durch ein Gebäude laufen.</li>
+            <li><strong>8. Übersehene Nebenzeichnungen &amp; Rand-Überzeichnungen:</strong> Historische Kartenblätter enthalten oft ausgelagerte Nebenzeichnungen am Planrand, oder sogar mitten im Bebauungsbereich, sowie Leitungen, die über den Blattrand hinausragen. Ohne gezielte Randkontrolle fehlen ganze Netzabschnitte.</li>
+            <li><strong>9. Uneinheitliche Kabeltyp-Schreibweisen &amp; fehlender Layer „Unbekannte Spannungsebene“:</strong> Weicht eine alte Material- oder Querschnittsbezeichnung (z. B. NAEKEBA 3x35 vs. NAKLEY 3x70) von der Referenztabelle ab, sollte sie niemals geraten, sondern auf einem definierten Prüf-Layer („Unbekannte Spannungsebene“ / „Unklar“) abgelegt werden.</li>
+            <li><strong>10. Fremd- und Pachtnetze nicht auf eigene Layer getrennt:</strong> In vielen Kommunen liegen im selben Straßenraum Leitungen benachbarter Netzbetreiber (Pachtnetze). Diese müssen von Anfang an auf klar benannte eigene Layer verschoben werden, damit sie beim GIS-Import sauber getrennt bleiben.</li>
+          </ul>
+
+          <h2 id="faq">
+            <span class="section-num">4</span>
+            Häufige Fragen zur Digitalisierung analoger Leitungspläne (FAQ)
+          </h2>
+
+          <div class="faq__list">
+            <details class="faq__item">
+              <summary><span>Warum sollten analoge Transparentpläne für ein GIS-Projekt neu gescannt werden?</span><i class="faq__icon" aria-hidden="true"></i></summary>
+              <div class="faq__a"><p>Vorhandene Alt-Scans (oft komprimierte Schwarz-Weiß-TIFFs) lassen feine Maßzahlen, gestrichelte Leerrohrlinien oder Handschrift-Vermerke („tot“) kaum erkennen. Ein frischer Großformat-Scan vom Original-Transparent in Graustufen oder Farbe reduziert Interpretationsfehler massiv und spart teure Korrekturschleifen.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary><span>Was ist der Unterschied zwischen einem digitalen Netzplan und einem Trassenplan?</span><i class="faq__icon" aria-hidden="true"></i></summary>
+              <div class="faq__a"><p>Der Netzplan (meist 1:500) zeigt alle einzelnen Kabel, Muffen, Hausanschlüsse, Schutzrohre und Bemaßungen in einer lesbaren, leicht aufgefächerten Darstellung. Der Trassenplan hingegen bildet die lagegetreue Trassenführung (ohne Hausanschlüsse und stillgelegte Leitungen) ab, damit das Stromnetz bei Tiefbau- und Leitungsauskünften exakt mit Kanal-, Wasser- und Gasleitungen verschnitten werden kann.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary><span>Wie wird die Qualität bei mehreren Dutzend Kartenblättern sichergestellt?</span><i class="faq__icon" aria-hidden="true"></i></summary>
+              <div class="faq__a"><p>Durch ein verbindliches 4-Blatt-Pilotprojekt zu Beginn und eine lieferweise Abwicklung in Chargen (z. B. 3 bis 10 Pläne pro Lieferung). Zu jeder Charge wird eine strukturierte Fehler- und Widerspruchsliste (FoW) geführt, sodass Unklarheiten sofort geklärt und für alle Folgechargen vermieden werden.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary><span>Welche Dateiformate liefert JDS Sommer für den GIS-Import?</span><i class="faq__icon" aria-hidden="true"></i></summary>
+              <div class="faq__a"><p>Wir liefern standardisierte 2D-AutoCAD-DWG- und DXF-Dateien auf Basis Ihrer amtlichen Flurkarte (ALK/ALKIS), exakt strukturiert nach Ihrer Layer-, Symbol- und Beschriftungsrichtlinie (z. B. für Smallworld GIS, VertiGIS, Lovion, QGIS oder ArcGIS) inklusive Mengenanalyse im Excel-Format.</p></div>
+            </details>
+          </div>
+
+          <h2 id="fazit">
+            <span class="section-num">5</span>
+            Fazit &amp; kostenlose GIS-Musterdigitalisierung anfordern
+          </h2>
+
+          <p>
+            Die Überführung analoger Netzpläne in ein modernes GIS ist kein reines Abzeichnen, sondern anspruchsvolle Ingenieur- und Netzdokumentationsarbeit. Mit einem sauber aufgesetzten Pilotprojekt, klaren Prüfberichten pro Charge und erfahrenen CAD-Spezialisten entsteht ein verlässliches digitales Leitungskataster für Jahrzehnte. Mehr dazu in unseren <a href="../gis-infrastrukturdaten.html">GIS- &amp; Bestandsdaten-Services</a> und in der <a href="../2d-cad-digitalisierung.html">2D-CAD-Digitalisierung</a>.
+          </p>
+
+          <div class="article-cta">
+            <h3 class="article-cta__title">Planen Sie die Digitalisierung Ihrer analogen Strom-, Gas-, Wasser- oder Telekommunikationspläne?</h3>
+            <p class="article-cta__text">
+              Senden Sie uns einen Beispielplan (Scan/PDF) sowie Ihre GIS-Erfassungsrichtlinie. Wir erstellen Ihnen eine <strong>kostenlose Musterdigitalisierung</strong> eines Planausschnitts und kalkulieren ein transparentes Angebot nach Einzelpreisen je Kartenblatt.
+            </p>
+            <a href="../kontakt.html#contact" class="btn btn--primary">Kostenlose GIS-Musterdigitalisierung anfordern</a>
+          </div>
+
+        </article>
+      </div>
+    </section>
+
+    <!-- Related Articles -->
+    <section class="article-related">
+      <div class="container">
+        <h2 class="article-related__title">Verwandte Artikel</h2>
+        <div class="article-related__grid">
+          <article class="ins-rcard">
+            <div class="ins-rcard__media">
+              <img src="../assets/img/services/2d-drawing-to-cad-conversion.webp" width="1400" height="933" loading="lazy" alt="Papierzeichnung neben ihrer digitalen CAD-Konvertierung">
+            </div>
+            <div class="ins-rcard__body">
+              <p class="ins-rcard__meta"><span class="ins-rcard__label">2D-CAD</span></p>
+              <h3><a href="pdf-in-dwg-umwandeln-kosten.html" class="post-card__link">PDF in DWG umwandeln lassen: Kosten, Ablauf &amp; Tipps</a></h3>
+              <p>Was die Umwandlung von PDF- oder Papierplänen in DWG wirklich kostet: Richtpreise pro Plan, Lieferzeiten und unterstützte CAD-Formate.</p>
+              <span class="ins-rcard__cta">Artikel lesen <i class="ins-rcard__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
+            </div>
+          </article>
+          <article class="ins-rcard">
+            <div class="ins-rcard__media">
+              <img src="../assets/img/services/2d-drawing-to-cad-conversion.webp" width="1400" height="933" loading="lazy" alt="Papierzeichnung neben ihrer digitalen CAD-Konvertierung">
+            </div>
+            <div class="ins-rcard__body">
+              <p class="ins-rcard__meta"><span class="ins-rcard__label">Ablauf &amp; Tipps</span></p>
+              <h3><a href="../wissen/zeichnungen-fuer-die-digitalisierung-vorbereiten.html" class="post-card__link">5 Schritte zur Vorbereitung Ihrer Zeichnungen für die Digitalisierung</a></h3>
+              <p>Gute Vorbereitung spart Zeit und Geld. Eine praktische Checkliste, um Ihre Papierpläne für die CAD-Konvertierung vorzubereiten.</p>
+              <span class="ins-rcard__cta">Blogbeitrag lesen <i class="ins-rcard__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
+            </div>
+          </article>
+          <article class="ins-rcard">
+            <div class="ins-rcard__media">
+              <img src="../assets/img/services/2d-scan-to-cad.webp" width="1400" height="933" loading="lazy" alt="Papierzeichnung wird in ein digitales CAD-Format umgewandelt">
+            </div>
+            <div class="ins-rcard__body">
+              <p class="ins-rcard__meta"><span class="ins-rcard__label">2D-CAD</span></p>
+              <h3><a href="../wissen/was-ist-cad-digitalisierung.html" class="post-card__link">Was ist CAD-Digitalisierung? Ein Leitfaden für Bestandsdaten &amp; Planung</a></h3>
+              <p>Erfahren Sie, was CAD-Digitalisierung bedeutet, warum Organisationen Papierzeichnungen in digitale CAD-Dateien umwandeln und wie der Prozess abläuft.</p>
+              <span class="ins-rcard__cta">Artikel lesen <i class="ins-rcard__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>

@@ -24,6 +24,8 @@ PAGES = {
     # Client flagship article (2026-12-04): German slug under /insights/ as the client asked; its German <main> is locked
     'insights/how-much-does-scan-to-bim-cost.html': 'insights/was-kostet-scan-to-bim.html',
     'insights/convert-pdf-to-dwg-cost.html': 'insights/pdf-in-dwg-umwandeln-kosten.html',
+    # Flagship article 4 (scheduled 2027-01-26, held in tools/deploy/review-pages.json until then); German <main> is locked
+    'insights/digitizing-analog-utility-maps-for-gis.html': 'insights/analoge-leitungsplaene-fuer-gis-digitalisieren.html',
     'faq.html': 'faq.html',
     'glossary.html': 'glossar.html',
     'industries/index.html': 'branchen/index.html',

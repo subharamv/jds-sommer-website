@@ -122,6 +122,8 @@ PAGES = [
     ('insights/was-kostet-scan-to-bim.html', 'de', 'article-scan-to-bim-cost'),
     ('en/insights/convert-pdf-to-dwg-cost.html', 'en', 'article-pdf-to-dwg-cost'),
     ('insights/pdf-in-dwg-umwandeln-kosten.html', 'de', 'article-pdf-to-dwg-cost'),
+    ('en/insights/digitizing-analog-utility-maps-for-gis.html', 'en', 'article-gis-utility-maps'),
+    ('insights/analoge-leitungsplaene-fuer-gis-digitalisieren.html', 'de', 'article-gis-utility-maps'),
     ('en/imprint.html', 'en', 'imprint'),
     ('impressum.html', 'de', 'imprint'),
     ('en/privacy-policy.html', 'en', 'privacy'),
@@ -170,6 +172,18 @@ ARTICLES = {
         'section': {'en': '2D CAD', 'de': '2D-CAD'},
         'keywords': {'en': ['convert PDF to DWG', 'PDF to DWG cost', 'paper drawing to CAD', '2D CAD digitization', 'DWG', 'DXF', 'DGN', 'Allplan', 'CAFM'],
                      'de': ['PDF in DWG umwandeln', 'PDF in DWG Kosten', 'Papierplan in CAD', '2D-CAD-Digitalisierung', 'DWG', 'DXF', 'DGN', 'Allplan', 'CAFM']},
+    },
+    # Scheduled flagship article (goes live 2027-01-26; held back via tools/deploy/review-pages.json until then)
+    'article-gis-utility-maps': {
+        'published': '2027-01-26', 'modified': '2027-01-26',
+        'about': 'GIS digitization of analog utility maps (network and route plans)',
+        'hero': ('assets/img/insights/analog-utility-maps-gis.webp', 1400, 788),
+        'og': ('assets/img/og/analog-utility-maps-gis.jpg', 1200, 630),
+        'alt': {'en': 'Digitizing analog utility maps for GIS: a folded, hand-annotated network map turning into a clean colour-coded GIS layer over an aerial street view',
+                'de': 'Analoge Leitungspläne für GIS digitalisieren: ein gefalteter, handbeschrifteter Netzplan wird zur sauberen, farblich gegliederten GIS-Ebene über einem Luftbild'},
+        'section': {'en': 'GIS & Infrastructure Data', 'de': 'GIS & Bestandsdaten'},
+        'keywords': {'en': ['digitize analog utility maps', 'utility maps to GIS', 'network plan digitization', 'route corridor map', 'GIS data capture', 'substation detail', 'ALKIS', 'DWG', 'DXF'],
+                     'de': ['analoge Leitungspläne digitalisieren', 'Netzpläne GIS digitalisieren', 'Trassenplan', 'Netzplan Digitalisierung', 'GIS-Datenerfassung', 'Stationsausschnitte', 'ALKIS', 'DWG', 'DXF']},
     },
 }
 AUTHOR = {'@type': 'Organization', '@id': ORIGIN + '#organization', 'name': 'JDS Sommer GmbH', 'url': ORIGIN}
