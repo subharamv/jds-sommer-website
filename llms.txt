@@ -22,6 +22,8 @@
 - [Was kostet Scan-to-BIM? (German)](https://www.jds-sommer.de/insights/was-kostet-scan-to-bim)
 - [Convert PDF to DWG: Realistic Costs, Workflow & CAD Digitization Tips](https://www.jds-sommer.de/en/insights/convert-pdf-to-dwg-cost): typically EUR 12 to 280 per drawing sheet (simple A4 schematics from EUR 12, architectural plans EUR 50 to 160, large-format MEP/HVAC EUR 160 to 280), priced by information density, not floor area; binding quote within 2 to 3 hours, delivery in 3 to 5 business days, free sample clipping; DWG/DXF, DGN, Allplan
 - [PDF in DWG umwandeln lassen: Kosten, Ablauf & Tipps (German)](https://www.jds-sommer.de/insights/pdf-in-dwg-umwandeln-kosten)
+- [Scan-to-BIM for Surveyors: White-Label CAD & BIM Partner](https://www.jds-sommer.de/en/insights/scan-to-bim-partner-for-land-surveyors): land surveying firms outsource point cloud modeling (E57, RCP, LAS, PTS) to a white-label partner; partner rates typically EUR 1.50 to 6.80 net per m² GFA (LOD 100 to 350, MEP density), 25 to 45% markup for the surveyor, NDA client protection, free test modeling from a point cloud crop
+- [Scan-to-BIM für Vermessungsbüros: White-Label CAD-Partner (German)](https://www.jds-sommer.de/insights/scan-to-bim-partner-fuer-vermessungsbueros)
 - [What is CAD Digitalisation?](https://www.jds-sommer.de/en/insights/what-is-cad-digitalisation)
 - [5 Steps to Prepare Your Drawings for Digitalisation](https://www.jds-sommer.de/en/insights/preparing-drawings-for-digitalisation)
 

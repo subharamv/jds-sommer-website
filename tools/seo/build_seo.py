@@ -124,6 +124,8 @@ PAGES = [
     ('insights/pdf-in-dwg-umwandeln-kosten.html', 'de', 'article-pdf-to-dwg-cost'),
     ('en/insights/digitizing-analog-utility-maps-for-gis.html', 'en', 'article-gis-utility-maps'),
     ('insights/analoge-leitungsplaene-fuer-gis-digitalisieren.html', 'de', 'article-gis-utility-maps'),
+    ('en/insights/scan-to-bim-partner-for-land-surveyors.html', 'en', 'article-surveyor-partner'),
+    ('insights/scan-to-bim-partner-fuer-vermessungsbueros.html', 'de', 'article-surveyor-partner'),
     ('en/imprint.html', 'en', 'imprint'),
     ('impressum.html', 'de', 'imprint'),
     ('en/privacy-policy.html', 'en', 'privacy'),
@@ -172,6 +174,17 @@ ARTICLES = {
         'section': {'en': '2D CAD', 'de': '2D-CAD'},
         'keywords': {'en': ['convert PDF to DWG', 'PDF to DWG cost', 'paper drawing to CAD', '2D CAD digitization', 'DWG', 'DXF', 'DGN', 'Allplan', 'CAFM'],
                      'de': ['PDF in DWG umwandeln', 'PDF in DWG Kosten', 'Papierplan in CAD', '2D-CAD-Digitalisierung', 'DWG', 'DXF', 'DGN', 'Allplan', 'CAFM']},
+    },
+    'article-surveyor-partner': {
+        'published': '2026-12-10', 'modified': '2026-12-10',
+        'about': 'White-label Scan-to-BIM and CAD partnership for land surveying firms',
+        'hero': ('assets/img/services/3d-scan-to-bim.webp', 1400, 788),
+        'og': ('assets/img/og/scan-to-bim-surveyors.jpg', 1200, 630),
+        'alt': {'en': 'Scan-to-BIM for surveyors: the laser scan point cloud of a historic brick building turning into a sectioned BIM model with floors, stairs and building services',
+                'de': 'Scan-to-BIM für Vermessungsbüros: die Laserscan-Punktwolke eines historischen Backsteingebäudes wird zum aufgeschnittenen BIM-Modell mit Geschossen, Treppen und Haustechnik'},
+        'section': {'en': 'Scan-to-BIM', 'de': 'Scan-to-BIM'},
+        'keywords': {'en': ['Scan-to-BIM for surveyors', 'white-label BIM partner', 'point cloud to BIM outsourcing', 'land surveying', 'Revit', 'IFC', 'LOD 300', 'E57', 'RCP'],
+                     'de': ['Scan-to-BIM Vermessungsbüro', 'White-Label CAD-Partner', 'Punktwolke auswerten lassen', 'ÖbVI', 'Revit', 'IFC', 'LOD 300', 'E57', 'RCP']},
     },
     # Scheduled flagship article (goes live 2027-01-26; held back via tools/deploy/review-pages.json until then)
     'article-gis-utility-maps': {

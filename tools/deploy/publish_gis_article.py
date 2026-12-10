@@ -70,14 +70,14 @@ for h in HELD:
 wr(rp, json.dumps(held, indent=1) if held else '{}')
 print('hold released:', HELD)
 
-# 2. Insights cards: clone every card of the previous article (PDF to DWG) in front of itself
+# 2. Insights cards: clone every card of the previous article (Scan-to-BIM for surveyors, 2026-12-10) in front of itself
 CARD = {
-    'en': dict(file='en/insights.html', key='insights/convert-pdf-to-dwg-cost.html', new='insights/digitizing-analog-utility-maps-for-gis.html',
+    'en': dict(file='en/insights.html', key='insights/scan-to-bim-partner-for-land-surveyors.html', new='insights/digitizing-analog-utility-maps-for-gis.html',
                title='Digitizing Analog Utility Maps for GIS: Costs &amp; 10 Pitfalls', label='GIS', date='26 Jan 2027',
                text='Realistic prices per map sheet and substation detail, a proven pilot and batch workflow, and the 10 most common pitfalls when moving analog utility plans into GIS.',
                tags='<li>GIS</li><li>Costs</li><li>DWG</li>',
                alt='Folded analog utility map turning into a clean colour-coded GIS layer over an aerial view', tabs=('All', 'Articles')),
-    'de': dict(file='wissen.html', key='insights/pdf-in-dwg-umwandeln-kosten.html', new='insights/analoge-leitungsplaene-fuer-gis-digitalisieren.html',
+    'de': dict(file='wissen.html', key='insights/scan-to-bim-partner-fuer-vermessungsbueros.html', new='insights/analoge-leitungsplaene-fuer-gis-digitalisieren.html',
                title='Analoge Netz- &amp; Trassenpläne für GIS digitalisieren: Kosten', label='GIS', date='26 Jan 2027',
                text='Realistische Preise pro Kartenblatt und Stationsdetail, ein bewährter Pilot- und Chargen-Ablauf und die 10 häufigsten Fehler bei der Überführung analoger Leitungspläne ins GIS.',
                tags='<li>GIS</li><li>Kosten</li><li>DWG</li>',
@@ -92,15 +92,15 @@ for lang, c in CARD.items():
 
     def transform(b):
         b = b.replace(c['key'], c['new'])
-        b = b.replace('assets/img/insights/pdf-to-dwg-cost.webp', 'assets/img/insights/analog-utility-maps-gis.webp')
+        b = b.replace('assets/img/services/3d-scan-to-bim.webp', 'assets/img/insights/analog-utility-maps-gis.webp')
         b = re.sub(r'(alt=")[^"]*"', lambda x: x.group(1) + c['alt'] + '"', b, count=1)
         b = re.sub(r'(<h3><a [^>]*>).*?(</a></h3>)', lambda x: x.group(1) + c['title'] + x.group(2), b, count=1, flags=re.S)
         b = re.sub(r'(</h3>\s*<p>).*?(</p>)', lambda x: x.group(1) + c['text'] + x.group(2), b, count=1, flags=re.S)
-        b = b.replace('2026-12-07', '2027-01-26')
+        b = b.replace('2026-12-10', '2027-01-26')
         b = re.sub(r'(<time datetime="2027-01-26">)[^<]*', lambda x: x.group(1) + c['date'], b)
-        b = re.sub(r'(<span>|<span class="ins-rcard__label">)(2D CAD|2D-CAD)(</span>)', lambda x: x.group(1) + c['label'] + x.group(3), b)
+        b = re.sub(r'(<span>|<span class="ins-rcard__label">)(3D &amp; BIM)(</span>)', lambda x: x.group(1) + c['label'] + x.group(3), b)
         b = re.sub(r'<ul class="post-card__tags">.*?</ul>', '<ul class="post-card__tags">' + c['tags'] + '</ul>', b, flags=re.S)
-        return b.replace('id="post-pdf-to-dwg-cost"', 'id="post-gis-utility-maps"').replace('data-topic="2d"', 'data-topic="formats"')
+        return b.replace('id="post-surveyor-partner"', 'id="post-gis-utility-maps"').replace('data-topic="3d"', 'data-topic="formats"')
 
     # a card block = <article ...> ... key ... </article>; the new card goes in front of the old one
     pat = re.compile(r' *<article class="(?:ins-strip__card|ins-rcard|post-card)"(?:(?!</article>).)*?' + re.escape(c['key']) + r'.*?</article>', re.S)

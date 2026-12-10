@@ -26,6 +26,8 @@ PAGES = {
     'insights/convert-pdf-to-dwg-cost.html': 'insights/pdf-in-dwg-umwandeln-kosten.html',
     # Flagship article 4 (scheduled 2027-01-26, held in tools/deploy/review-pages.json until then); German <main> is locked
     'insights/digitizing-analog-utility-maps-for-gis.html': 'insights/analoge-leitungsplaene-fuer-gis-digitalisieren.html',
+    # Flagship article 5 (2026-12-10): white-label Scan-to-BIM partner for surveyors; German <main> is locked
+    'insights/scan-to-bim-partner-for-land-surveyors.html': 'insights/scan-to-bim-partner-fuer-vermessungsbueros.html',
     'faq.html': 'faq.html',
     'glossary.html': 'glossar.html',
     'industries/index.html': 'branchen/index.html',
